@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银月城档案：法师塔谋杀案 | Archives of Silverymoon</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Tone.js 用于生成沉浸式奥术音效（无外部音效链接） -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- 引入奇幻衬线与等宽终端字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --astral-bg: #0b0e14;
+            --panel-dark: #121722;
+            --panel-elevated: #182030;
+            --gold-trim: #c8a96e;
+            --gold-bright: #f3d692;
+            --arcane-cyan: #38bdf8;
+            --crimson-alert: #e11d48;
+        }
+
+        body {
+            background-color: var(--astral-bg);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(200, 169, 110, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(11, 14, 20, 0.92), rgba(11, 14, 20, 0.96)),
+                repeating-linear-gradient(0deg, rgba(200, 169, 110, 0.03) 0px, rgba(200, 169, 110, 0.03) 1px, transparent 1px, transparent 36px),
+                repeating-linear-gradient(90deg, rgba(200, 169, 110, 0.03) 0px, rgba(200, 169, 110, 0.03) 1px, transparent 1px, transparent 36px);
+            color: #e2e8f0;
+            font-family: 'Noto Serif SC', Georgia, serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', 'Noto Serif SC', serif; }
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+        /* 烫金奥术终端面板 */
+        .arcane-panel {
+            background: linear-gradient(165deg, rgba(20, 26, 38, 0.96) 0%, rgba(12, 16, 24, 0.98) 100%);
+            border: 1px solid rgba(200, 169, 110, 0.45);
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.75),
+                inset 0 0 24px rgba(200, 169, 110, 0.06);
+            position: relative;
+        }
+
+        /* 羊皮纸卷宗阅读区 */
+        .parchment-sheet {
+            background: linear-gradient(145deg, #efe4ce 0%, #e0cfa9 60%, #d2bc91 100%);
+            color: #241911;
+            border: 2px solid #8c6d38;
+            box-shadow: inset 0 0 35px rgba(110, 82, 38, 0.25), 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        /* 卷宗内可点击收集的高亮线索词 */
+        .clue-highlight {
+            background-color: rgba(180, 83, 9, 0.16);
+            border-bottom: 2px dashed #9a3412;
+            color: #7c2d12;
+            font-weight: 700;
+            padding: 0 4px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .clue-highlight:hover {
+            background-color: rgba(217, 119, 6, 0.35);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+        }
+
+        .clue-collected {
+            background-color: rgba(6, 95, 70, 0.18);
+            border-bottom: 2px solid #065f46;
+            color: #064e3b;
+        }
+
+        /* 烫金按钮 */
+        .gold-btn {
+            background: linear-gradient(180deg, #282117 0%, #17130d 100%);
+            border: 1px solid #c8a96e;
+            color: #f3d692;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .gold-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #3d3121 0%, #241d13 100%);
+            box-shadow: 0 0 14px rgba(200, 169, 110, 0.35);
+            color: #fffbeb;
+            transform: translateY(-1px);
+        }
+
+        .gold-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* 灵能青蓝按钮 */
+        .arcane-btn {
+            background: linear-gradient(180deg, #0f2942 0%, #091929 100%);
+            border: 1px solid #38bdf8;
+            color: #bae6fd;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .arcane-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #163b5e 0%, #0d243b 100%);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+            color: #ffffff;
+        }
+
+        .arcane-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* 猩红审问/指控按钮 */
+        .crimson-btn {
+            background: linear-gradient(180deg, #4c0519 0%, #2b030e 100%);
+            border: 1px solid #f43f5e;
+            color: #ffe4e6;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .crimson-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #6e0825 0%, #3d0414 100%);
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+        }
+
+        /* D20 骰子投掷旋转发光动画 */
+        @keyframes d20Spin {
+            0% { transform: rotate(0deg) scale(0.8); filter: drop-shadow(0 0 8px #38bdf8); }
+            30% { transform: rotate(140deg) scale(1.2); filter: drop-shadow(0 0 22px #f3d692); }
+            65% { transform: rotate(260deg) scale(0.95); }
+            100% { transform: rotate(360deg) scale(1); filter: drop-shadow(0 0 14px #c8a96e); }
+        }
+
+        .animate-d20 {
+            animation: d20Spin 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-appear {
+            animation: fadeSlideUp 0.3s ease-out forwards;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+        ::-webkit-scrollbar-thumb { background: rgba(200, 169, 110, 0.45); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(200, 169, 110, 0.75); }
+    </style>
+</head>
+<body class="p-2.5 sm:p-4 md:p-6 flex flex-col items-center selection:bg-amber-600 selection:text-white">
+
+    <!-- 顶部终端状态栏 -->
+    <header class="w-full max-w-7xl arcane-panel rounded-xl px-4 py-3 mb-4 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <!-- 奥术星辰徽记 SVG -->
+            <div class="w-10 h-10 rounded-lg bg-sky-950/80 border border-amber-400/60 flex items-center justify-center shadow-inner flex-shrink-0">
+                <svg class="w-7 h-7 text-amber-300" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+                    <polygon points="32,8 39,25 56,32 39,39 32,56 25,39 8,32 25,25" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.15)"/>
+                    <circle cx="32" cy="32" r="5" fill="#f3d692"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h1 class="text-lg sm:text-xl md:text-2xl font-bold tracking-wider text-amber-300">
+                        银月城档案：法师塔谋杀案
+                    </h1>
+                    <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-700/70">
+                        ARCANE TERMINAL v3.5
+                    </span>
+                </div>
+                <p class="text-xs text-slate-400">竖琴手同盟绝密委托 · 反魔法密室凶杀案调查</p>
+            </div>
+        </div>
+
+        <!-- 探员状态栏：专注点数 + 证物计数 + 音效与简报 -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div class="bg-slate-900/90 border border-sky-500/40 rounded-lg px-3 py-1.5 flex items-center gap-2" title="在审问中发起 D20 技能检定需消耗专注点数；发现关键证物或击破心防可恢复">
+                <span class="text-xs text-sky-300 font-semibold">🔮 灵能专注点:</span>
+                <span id="focusPointsDisplay" class="font-cinzel font-bold text-base text-amber-300">5 / 5</span>
+            </div>
+            <div class="bg-slate-900/90 border border-amber-500/40 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                <span class="text-xs text-amber-200 font-semibold">🎒 已收集证物:</span>
+                <span id="evidenceCountDisplay" class="font-cinzel font-bold text-base text-emerald-400">0 / 6</span>
+            </div>
+            <button onclick="openBriefingModal()" class="gold-btn px-3 py-1.5 rounded-lg text-xs font-semibold">
+                📜 案情简报
+            </button>
+            <button id="soundBtn" onclick="toggleAudio()" class="gold-btn px-3 py-1.5 rounded-lg text-xs font-semibold">
+                🔊 音效开
+            </button>
+        </div>
+    </header>
+
+    <!-- 主工作区：左侧 8 列（三大核心终端模块），右侧 4 列（探员属性面板 + 证物袋） -->
+    <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-4">
+        
+        <!-- 左侧主终端区 (8列) -->
+        <section class="lg:col-span-8 arcane-panel rounded-xl flex flex-col overflow-hidden min-h-[620px]">
+            
+            <!-- 顶部三大核心 Tab 切换栏 -->
+            <nav class="grid grid-cols-3 border-b border-amber-500/30 bg-slate-950/70">
+                <button id="tab-archives" onclick="switchTab('archives')" class="py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-2 border-amber-400 text-amber-300 bg-amber-950/20 transition-all">
+                    <span>📂</span>
+                    <span>奥术卷宗库</span>
+                </button>
+                <button id="tab-interrogation" onclick="switchTab('interrogation')" class="py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+                    <span>👁️</span>
+                    <span>灵能审讯室</span>
+                </button>
+                <button id="tab-deduction" onclick="switchTab('deduction')" class="py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+                    <span>⚖️</span>
+                    <span>真理法阵 (结案)</span>
+                </button>
+            </nav>
+
+            <!-- ===================================================================== -->
+            <!-- TAB 1: 奥术卷宗库 (伪网页档案检索与线索点击收集) -->
+            <!-- ===================================================================== -->
+            <div id="view-archives" class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="text-xs text-sky-300 font-mono-code">
+                            > QUERY: ARCHIVE_INDEX // 点击卷宗内【高亮下划线词条】可提取至证物袋
+                        </div>
+                    </div>
+
+                    <!-- 4份卷宗切换标签 -->
+                    <div id="docSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                        <!-- 由 JS 动态渲染 -->
+                    </div>
+
+                    <!-- 羊皮纸卷宗正文展示框 -->
+                    <article id="docContentBox" class="parchment-sheet rounded-lg p-4 sm:p-6 min-h-[380px] max-h-[440px] overflow-y-auto leading-relaxed text-sm sm:text-base shadow-inner">
+                        <!-- 由 JS 动态渲染卷宗内容 -->
+                    </article>
+                </div>
+
+                <!-- 底部操作提示条 -->
+                <div class="bg-slate-900/90 border border-amber-500/30 rounded-lg p-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-300">
+                        💡 提示：集齐卷宗中的关键证物后，前往【灵能审讯室】向嫌疑人出示证物可撕破他们的伪装！
+                    </span>
+                    <button onclick="switchTab('interrogation')" class="arcane-btn px-3.5 py-1.5 rounded font-bold whitespace-nowrap">
+                        前往灵能审讯室 ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- TAB 2: 灵能审讯室 (AI自由对话 + 出示证物 + D20 检定) -->
+            <!-- ===================================================================== -->
+            <div id="view-interrogation" class="hidden p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+                
+                <!-- 嫌疑人选择卡片栏 -->
+                <div id="suspectCards" class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <!-- 由 JS 动态渲染三位嫌疑人 -->
+                </div>
+
+                <!-- 嫌疑人当前状态与破防度栏 -->
+                <div id="suspectStatusBanner" class="bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <!-- 动态显示当前嫌疑人简介与心理防线状态 -->
+                </div>
+
+                <!-- 审讯对话历史流 -->
+                <div id="chatHistoryBox" class="flex-1 bg-slate-950/85 border border-amber-500/25 rounded-lg p-3.5 min-h-[260px] max-h-[320px] overflow-y-auto space-y-3">
+                    <!-- 动态渲染对话气泡 -->
+                </div>
+
+                <!-- D20 社交技能检定条 -->
+                <div class="bg-slate-900/95 border border-sky-500/30 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-sky-300 flex items-center gap-1">
+                        <span>🎲 消耗 1 点专注发起检定：</span>
+                    </span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="triggerSocialCheck('insight')" class="arcane-btn px-2.5 py-1 rounded text-xs font-semibold" title="察言观色 (+3)：识破微表情与谎言破绽">
+                            👁️ 洞悉 (+3)
+                        </button>
+                        <button onclick="triggerSocialCheck('arcana')" class="arcane-btn px-2.5 py-1 rounded text-xs font-semibold" title="奥术学识 (+4)：用反魔法力场与法术原理压制对方">
+                            ✨ 奥秘 (+4)
+                        </button>
+                        <button onclick="triggerSocialCheck('intimidation')" class="crimson-btn px-2.5 py-1 rounded text-xs font-semibold" title="威吓 (+2)：以竖琴手同盟与城防军名义施压">
+                            ⚡ 威吓 (+2)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 自由输入提问框 + 出示证物按钮 -->
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <button onclick="openPresentModal()" class="gold-btn px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <span>🗂️ 出示证物</span>
+                    </button>
+                    <form onsubmit="handleChatSubmit(event)" class="flex-1 flex gap-2">
+                        <input id="chatInput" type="text" placeholder="输入你想盘问的问题（例如：昨晚22点你在哪里？你认识夜哭花吗？）..." 
+                            class="flex-1 bg-slate-900 border border-amber-500/40 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                        <button id="sendChatBtn" type="submit" class="arcane-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">
+                            发送质询
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- TAB 3: 真理法阵 (最终结案推理提交) -->
+            <!-- ===================================================================== -->
+            <div id="view-deduction" class="hidden p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4 overflow-y-auto">
+                <div>
+                    <div class="border-b border-amber-500/30 pb-2.5 mb-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2">
+                            <span>⚖️ 银月城大奥术师议会 · 最终结案真理法阵</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">
+                            将完整的推理链条填入法阵符文槽中。一旦提交，大奥术师议会将立刻对真凶实施奥术拘捕并公布全案卷宗！
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <!-- 维度 1：真凶 -->
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-lg p-3.5">
+                            <label class="block font-bold text-amber-300 mb-2">1. 谋杀大奥术师奥瑞恩的真正凶手是：</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <label class="cursor-pointer bg-slate-950 border border-slate-700 hover:border-amber-400 rounded-lg p-2.5 flex items-center gap-2">
+                                    <input type="radio" name="deduce_culprit" value="lyra" class="accent-amber-500">
+                                    <span>🧝‍♀️ 学徒 · 莉拉·晨露</span>
+                                </label>
+                                <label class="cursor-pointer bg-slate-950 border border-slate-700 hover:border-amber-400 rounded-lg p-2.5 flex items-center gap-2">
+                                    <input type="radio" name="deduce_culprit" value="thorin" class="accent-amber-500">
+                                    <span>🧔 炼金顾问 · 索林·铜须</span>
+                                </label>
+                                <label class="cursor-pointer bg-slate-950 border border-slate-700 hover:border-amber-400 rounded-lg p-2.5 flex items-center gap-2">
+                                    <input type="radio" name="deduce_culprit" value="kael" class="accent-amber-500">
+                                    <span>🛡️ 护卫长 · 凯尔·鸦羽</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 维度 2：致命死因与破局关键 -->
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-lg p-3.5">
+                            <label class="block font-bold text-amber-300 mb-2">2. 在《反魔法力场》完全生效的密室中，凶手是如何完成致命一击的？</label>
+                            <select id="deduce_method" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-amber-400">
+                                <option value="">-- 请选择还原的作案手法 --</option>
+                                <option value="spell_overload">利用高阶死灵法术强行击穿反魔法结界造成法术反噬</option>
+                                <option value="allergy_and_steel">利用大法师对夜哭花花粉过敏诱发窒息（反魔法场使解毒魔法失效），再用纯物理精钢短匕刺杀</option>
+                                <option value="construct_attack">偷走《虚空构装体蓝图》并遥控构装体潜入密室绞杀大法师</option>
+                                <option value="poison_tea">在安神茶中混入魔法剧毒药剂，使大法师在睡梦中无声死去</option>
+                            </select>
+                        </div>
+
+                        <!-- 维度 3：伪造现场的手段 -->
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-lg p-3.5">
+                            <label class="block font-bold text-amber-300 mb-2">3. 凶手如何伪造出“法杖炸裂、法术反噬”的假象误导城防军？</label>
+                            <select id="deduce_coverup" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-amber-400">
+                                <option value="">-- 请选择现场伪装真相 --</option>
+                                <option value="time_tamper">篡改了密室门口的奥术封印时间记录，制造不在场证明</option>
+                                <option value="alchemical_oil">使用不受反魔法场抑制的“炼金火油”引爆大法师的法杖</option>
+                                <option value="illusion_scroll">在密室墙角释放了高等幻象卷轴遮盖了真实伤口</option>
+                            </select>
+                        </div>
+
+                        <!-- 维度 4：出示 2 件核心铁证 -->
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-lg p-3.5">
+                            <label class="block font-bold text-amber-300 mb-1">4. 从已收集的【证物袋】中选择 2 件决定性铁证呈递议会：</label>
+                            <p class="text-[11px] text-slate-400 mb-2">（请先在奥术卷宗库中点击高亮词条收集证物）</p>
+                            <div id="deduceEvidenceList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <!-- 动态生成已收集证物复选框 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="submitFinalDeduction()" class="w-full crimson-btn py-3 rounded-xl text-sm sm:text-base font-bold tracking-wider shadow-lg">
+                    ⚖️ 激活真理法阵 · 提交最终结案报告
+                </button>
+            </div>
+
+        </section>
+
+        <!-- 右侧探员信息与证物袋栏 (4列) -->
+        <aside class="lg:col-span-4 space-y-4 flex flex-col">
+            
+            <!-- 传奇探员档案卡 -->
+            <div class="arcane-panel rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-amber-500/30 pb-2.5 mb-3">
+                    <div>
+                        <h3 class="text-base font-bold text-amber-300">竖琴手密探 · 调查员</h3>
+                        <p class="text-xs text-slate-400">专长：反魔法现场勘验 & 灵能审讯</p>
+                    </div>
+                    <span class="font-cinzel text-xs px-2 py-1 rounded bg-amber-950/60 border border-amber-500/50 text-amber-200">
+                        LV.7 调查官
+                    </span>
+                </div>
+
+                <!-- 调查员三项核心检定属性 -->
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-slate-900/90 border border-sky-500/40 rounded-lg p-2">
+                        <div class="text-[11px] text-sky-300">👁️ 洞悉 INS</div>
+                        <div class="font-cinzel font-bold text-base text-white">+3</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-amber-500/40 rounded-lg p-2">
+                        <div class="text-[11px] text-amber-300">✨ 奥秘 ARC</div>
+                        <div class="font-cinzel font-bold text-base text-white">+4</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-rose-500/40 rounded-lg p-2">
+                        <div class="text-[11px] text-rose-300">⚡ 威吓 INT</div>
+                        <div class="font-cinzel font-bold text-base text-white">+2</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 证物袋面板 -->
+            <div class="arcane-panel rounded-xl p-4 flex-1 flex flex-col">
+                <div class="flex items-center justify-between border-b border-amber-500/30 pb-2 mb-3">
+                    <h3 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5">
+                        <span>🗂️ 随身证物袋 (Evidence)</span>
+                    </h3>
+                    <span class="text-[11px] text-slate-400">点击查看详情</span>
+                </div>
+
+                <div id="evidenceBagGrid" class="space-y-2 flex-1 max-h-[320px] overflow-y-auto pr-1">
+                    <!-- 动态渲染已收集证物 -->
+                </div>
+
+                <!-- 证物详情预览框 -->
+                <div id="evidenceDetailPreview" class="mt-3 bg-slate-950/90 border border-amber-500/30 rounded-lg p-3 text-xs text-slate-300">
+                    <span class="text-slate-500 italic">在左侧【奥术卷宗库】中点击带下划线的关键线索，即可将其收入证物袋。</span>
+                </div>
+            </div>
+
+            <!-- 调查笔记快速提示 -->
+            <div class="arcane-panel rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5">
+                <div class="font-bold text-amber-300">📌 调查守则备忘：</div>
+                <p>• <strong class="text-sky-300">反魔法力场</strong>内，所有魔法道具、法术卷轴和治疗/解毒药水都会暂时失效，但纯物理武器与炼金化学制品不受影响。</p>
+                <p>• 每位嫌疑人都有自己的秘密，撒谎者未必就是真凶。</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- D20 检定动画全屏浮层 -->
+    <div id="diceOverlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="arcane-panel max-w-sm w-full rounded-2xl p-6 text-center space-y-4 border-2 border-amber-400 shadow-2xl">
+            <div id="diceSkillLabel" class="text-sm font-bold text-sky-300 tracking-wider uppercase">
+                正在进行 洞悉 (INSIGHT) 检定...
+            </div>
+            <!-- 20面骰 SVG -->
+            <div class="flex justify-center py-2">
+                <div id="diceGraphic" class="relative w-24 h-24 flex items-center justify-center">
+                    <svg class="w-24 h-24 text-amber-400" viewBox="0 0 100 100" fill="none">
+                        <polygon points="50,4 93,28 93,72 50,96 7,72 7,28" stroke="currentColor" stroke-width="4" fill="rgba(15, 23, 42, 0.9)"/>
+                        <polygon points="50,4 82,62 18,62" stroke="#38bdf8" stroke-width="2" fill="rgba(56, 189, 248, 0.12)"/>
+                        <line x1="50" y1="96" x2="82" y2="62" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="50" y1="96" x2="18" y2="62" stroke="#38bdf8" stroke-width="2"/>
+                    </svg>
+                    <span id="diceNumberText" class="absolute font-cinzel font-black text-2xl text-white drop-shadow">20</span>
+                </div>
+            </div>
+            <div id="diceMathText" class="text-xs text-slate-300 font-mono-code">
+                骰面计算中...
+            </div>
+            <div id="diceResultTag" class="hidden inline-block px-4 py-1 rounded-full text-xs font-bold">
+                结果
+            </div>
+        </div>
+    </div>
+
+    <!-- 出示证物选择模态框 -->
+    <div id="presentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="arcane-panel max-w-md w-full rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-amber-500/30 pb-2">
+                <h3 class="text-base sm:text-lg font-bold text-amber-300">🗂️ 选择要拍在桌上的证物</h3>
+                <button onclick="closePresentModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+            </div>
+            <div id="presentEvidenceList" class="space-y-2 max-h-64 overflow-y-auto">
+                <!-- 动态渲染可出示的证物 -->
+            </div>
+            <div class="flex justify-end">
+                <button onclick="closePresentModal()" class="gold-btn px-4 py-1.5 rounded-lg text-xs">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 案情简报 / 最终结案结算模态框 -->
+    <div id="storyModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="arcane-panel max-w-2xl w-full rounded-xl p-5 sm:p-6 space-y-4 border-2 border-amber-400/70 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
+                <h3 id="storyModalTitle" class="text-lg sm:text-xl font-bold text-amber-300">标题</h3>
+                <button onclick="closeStoryModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+            </div>
+            <div id="storyModalBody" class="text-xs sm:text-sm text-slate-200 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto pr-1">
+                内容
+            </div>
+            <div id="storyModalFooter" class="flex justify-end gap-2 pt-2 border-t border-amber-500/20">
+                <!-- 动态按钮 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 《银月城档案：法师塔谋杀案》核心引擎
+         * 包含：Tone.js 音频合成、6大核心证物与4份奥术卷宗、Gemini API 自由审问与智能回退引擎、
+         *       D20 社交技能检定、真理法阵最终推理校验与结案判词生成。
+         * ============================================================================
+         */
+
+        // 1. 音效合成器 (Tone.js)
+        let audioOn = true;
+        let toneReady = false;
+
+        async function ensureTone() {
+            if (!toneReady && typeof Tone !== 'undefined') {
+                try {
+                    await Tone.start();
+                    toneReady = true;
+                } catch (e) {}
+            }
+        }
+
+        function toggleAudio() {
+            audioOn = !audioOn;
+            document.getElementById('soundBtn').textContent = audioOn ? '🔊 音效开' : '🔇 音效关';
+        }
+
+        function playSfx(type) {
+            if (!audioOn || typeof Tone === 'undefined') return;
+            ensureTone();
+            try {
+                const now = Tone.now();
+                if (type === 'clue') {
+                    // 收集线索水晶共鸣音
+                    const synth = new Tone.Synth({ oscillator: { type: 'sine' } }).toDestination();
+                    synth.volume.value = -10;
+                    synth.triggerAttackRelease('E5', '16n', now);
+                    synth.triggerAttackRelease('B5', '8n', now + 0.08);
+                } else if (type === 'page') {
+                    // 翻阅羊皮纸沙沙声
+                    const noise = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.01, decay: 0.12, sustain: 0 } }).toDestination();
+                    noise.volume.value = -14;
+                    noise.triggerAttackRelease('16n', now);
+                } else if (type === 'dice') {
+                    // D20 骰子滚动声
+                    const synth = new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 2 }).toDestination();
+                    synth.volume.value = -8;
+                    synth.triggerAttackRelease('G3', '32n', now);
+                    synth.triggerAttackRelease('C4', '32n', now + 0.1);
+                    synth.triggerAttackRelease('E4', '32n', now + 0.2);
+                    synth.triggerAttackRelease('G4', '16n', now + 0.32);
+                } else if (type === 'break') {
+                    // 出示证物破防重击音
+                    const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    synth.volume.value = -8;
+                    synth.triggerAttackRelease(['C3', 'Eb3', 'Gb3', 'A3'], '8n', now);
+                } else if (type === 'success') {
+                    const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    synth.volume.value = -9;
+                    synth.triggerAttackRelease(['C4', 'E4', 'G4', 'B4'], '8n', now);
+                }
+            } catch (e) {}
+        }
+
+        // 2. 证据数据库 (共 6 项核心证物)
+        const EVIDENCE_DB = {
+            antimagic_log: {
+                id: 'antimagic_log',
+                name: '反魔法力场开启记录',
+                icon: '🔮',
+                tag: '结界日志',
+                desc: '法师塔中枢水晶记录：昨夜 22:00 整，奥瑞恩大法师亲自启动了高阶《反魔法力场》，密室内一切法术、传送门、魔法武器及魔法药水均完全失效，直至次日清晨。'
+            },
+            alchemical_oil: {
+                id: 'alchemical_oil',
+                name: '炼金火油残留物',
+                icon: '🔥',
+                tag: '勘验物证',
+                desc: '在大法师炸裂的法杖碎片上提取到的非魔法燃烧残留。经鉴定为高纯度“炼金火油”——一种纯化学燃烧剂，即使在反魔法力场中也能剧烈引爆。'
+            },
+            nightweeper_allergy: {
+                id: 'nightweeper_allergy',
+                name: '夜哭花花粉过敏史',
+                icon: '🥀',
+                tag: '医疗档案',
+                desc: '大法师私人医疗手札记载：奥瑞恩对幽暗地域“夜哭花”浓缩花粉有致命性过敏，吸入后会在数分钟内喉头水肿窒息。平时他随身携带《解毒术》护符，但在反魔法场中护符会失效！'
+            },
+            missing_dagger: {
+                id: 'missing_dagger',
+                name: '缺失的精钢短匕',
+                icon: '🗡️',
+                tag: '凶器线索',
+                desc: '尸检显示死者咽喉处有一道极窄的物理刺伤，伤口无任何附魔残留。器材室登记表显示，学徒莉拉昨日下午借走了一把未附魔的“纯精钢解剖短匕”，至今未归还。'
+            },
+            stolen_blueprint: {
+                id: 'stolen_blueprint',
+                name: '蓝图失窃痕迹',
+                icon: '📐',
+                tag: '干扰线索',
+                desc: '密室西侧书架的暗格被撬开，原本存放的《虚空构装体蓝图》不翼而飞，暗格边缘残留着矮人铁匠专用的黑煤灰与烟草碎屑。'
+            },
+            tampered_seal: {
+                id: 'tampered_seal',
+                name: '被篡改的封印时间',
+                icon: '⏳',
+                tag: '时间线异常',
+                desc: '密室石门外的奥术封印显示最后一次开启时间为 22:15，但底层魔网残影表明，有人用首席护卫长的秘银徽记在 23:05 强行覆盖修改了时间印记。'
+            }
+        };
+
+        // 3. 四份奥术卷宗文本数据
+        const DOCUMENTS_DB = [
+            {
+                id: 'doc01',
+                code: '[DOC-01]',
+                title: '密室现场勘验报告',
+                content: `
+                    <div class="border-b-2 border-amber-900/30 pb-2 mb-3 flex justify-between items-center">
+                        <span class="font-bold text-lg text-stone-900">银月城法医与奥术勘验司 · 绝密卷宗 [DOC-01]</span>
+                        <span class="text-xs font-mono-code text-stone-700">案发地点：星象塔顶层密室</span>
+                    </div>
+                    <p class="mb-3"><strong>1. 死者状态：</strong>大奥术师奥瑞恩·星织者仰卧于星象仪旁，面部呈青紫色，呈现典型的急性呼吸道窒息体征。此外，死者咽喉正中有一处深达两寸的锐器穿刺伤，伤口边缘干净利落，<span class="clue-highlight" data-clue="missing_dagger" onclick="collectClue('missing_dagger')">没有任何附魔武器留下的奥术灼痕，系纯物理精钢短匕所致</span>。</p>
+                    <p class="mb-3"><strong>2. 现场异常：</strong>死者惯用的《星界行者法杖》断成数截，表面焦黑。城防军初步误判为施法失控引发的奥术爆炸，但我们在法杖断口处刮取到了粘稠的琥珀色液体——<span class="clue-highlight" data-clue="alchemical_oil" onclick="collectClue('alchemical_oil')">经检验为高纯度炼金火油残留</span>。桌面上的香薰蜡烛燃尽了一半，散发着幽暗地域特有的甜腥气味。</p>
+                    <p><strong>3. 财物清点：</strong>密室门窗从内部反锁。西侧书架的暗格有被暴力撬动的痕迹，经核对，<span class="clue-highlight" data-clue="stolen_blueprint" onclick="collectClue('stolen_blueprint')">价值连城的《虚空构装体蓝图》已失窃</span>，暗格边缘留有少量锻造炉特有的黑煤灰。</p>
+                `
+            },
+            {
+                id: 'doc02',
+                code: '[DOC-02]',
+                title: '法师塔结界波动日志',
+                content: `
+                    <div class="border-b-2 border-amber-900/30 pb-2 mb-3 flex justify-between items-center">
+                        <span class="font-bold text-lg text-stone-900">星象塔中枢魔网水晶 · 结界波动日志 [DOC-02]</span>
+                        <span class="text-xs font-mono-code text-stone-700">记录日期：昨夜 21:00 - 次日 05:00</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><strong>[21:35]</strong> 密室石门开启，检测到矮人重甲脚步声进入，21:42 匆忙离开。</li>
+                        <li><strong>[22:00]</strong> 警报！<span class="clue-highlight" data-clue="antimagic_log" onclick="collectClue('antimagic_log')">大奥术师手动激活了八环《反魔法力场》，密室内部一切法术波动、传送阵与魔法物品灵光瞬间归零</span>。</li>
+                        <li><strong>[22:28]</strong> 密室石门开启（使用学徒级通行印戒），22:39 离开。期间反魔法力场始终处于 100% 满负荷运行状态。</li>
+                        <li><strong>[23:05]</strong> 检测到异常魔网扰动！有人在门外<span class="clue-highlight" data-clue="tampered_seal" onclick="collectClue('tampered_seal')">使用首席护卫长权限篡改了门口的封印时间记录</span>，试图将 23:05 的开门记录抹除并伪造成 22:15。</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'doc03',
+                code: '[DOC-03]',
+                title: '药剂与草药出入库清单',
+                content: `
+                    <div class="border-b-2 border-amber-900/30 pb-2 mb-3 flex justify-between items-center">
+                        <span class="font-bold text-lg text-stone-900">银月城法师塔后勤与药剂室登记簿 [DOC-03]</span>
+                        <span class="text-xs font-mono-code text-stone-700">管理员：学徒莉拉·晨露</span>
+                    </div>
+                    <p class="mb-3"><strong>昨日申领与出库明细：</strong></p>
+                    <ul class="space-y-2.5 text-sm mb-3">
+                        <li>• <strong>14:20</strong> — 炼金顾问索林·铜须 领走《精炼秘银锭》2块（用于修复护卫队盾牌）。</li>
+                        <li>• <strong>16:10</strong> — 学徒莉拉·晨露 从温室禁区提取了<strong>“幽暗地域夜哭花浓缩花粉”</strong>3克（登记用途：调配高阶安神熏香）。</li>
+                        <li>• <strong>17:45</strong> — 学徒莉拉·晨露 从器械库借走<strong>“无附魔精钢解剖短匕”</strong>一把（登记用途：切割魔物标本，备注：<em>至今未归还</em>）。</li>
+                        <li>• <strong>19:00</strong> — 炼金顾问索林·铜须 归还了借用的 1 瓶“炼金火油”（实际瓶身重量比出库时轻了整整一半）。</li>
+                    </ul>
+                    <p class="text-xs text-stone-700 italic">注：在《反魔法力场》中，所有标注“魔法药水”的疗伤药均会暂时变成普通清水，唯有纯物理草药与化学制剂仍保留原本特性。</p>
+                `
+            },
+            {
+                id: 'doc04',
+                code: '[DOC-04]',
+                title: '大法师私人医疗与书信',
+                content: `
+                    <div class="border-b-2 border-amber-900/30 pb-2 mb-3 flex justify-between items-center">
+                        <span class="font-bold text-lg text-stone-900">奥瑞恩·星织者私人手札残片 [DOC-04]</span>
+                        <span class="text-xs font-mono-code text-stone-700">发现于书桌暗抽屉</span>
+                    </div>
+                    <p class="mb-3 p-2.5 bg-amber-950/10 border-l-4 border-amber-900 italic">
+                        “……年轻的莉拉天赋惊人，但她最近沉迷于禁忌的死灵转化仪式。昨日我严厉斥责了她，并决定在今日黎明将她逐出法师塔、剥夺她的学徒徽记。但愿她能迷途知返……”
+                    </p>
+                    <p class="mb-3"><strong>【首席牧师医疗备忘录】</strong></p>
+                    <p>奥瑞恩大法师年轻时曾在幽暗地域受过暗蚀诅咒，留下了极其罕见的生理缺陷：<span class="clue-highlight" data-clue="nightweeper_allergy" onclick="collectClue('nightweeper_allergy')">他对“夜哭花花粉”存在致命性过敏，一旦吸入便会瞬间喉咙肿胀窒息</span>。大法师平日全靠贴身佩戴的《自然愈合护符》自动净化毒素，只有他的贴身学徒莉拉知晓这个秘密。</p>
+                `
+            }
+        ];
+
+        // 4. 三位嫌疑人设定与预设/AI审问提示词
+        const SUSPECTS_DB = {
+            lyra: {
+                id: 'lyra',
+                name: '莉拉·晨露',
+                role: '大法师贴身学徒',
+                avatar: '🧝‍♀️',
+                color: 'border-purple-500/60',
+                badgeColor: 'bg-purple-950 text-purple-200',
+                initialMsg: '“探员大人……导师他老人家一辈子痴迷星象奥秘，一定是昨晚推演高阶星界法术时发生了法术反噬……我昨晚22点半送完安神茶就回宿舍休息了，真的什么都不知道！”',
+                personaPrompt: `你现在扮演《龙与地下城》银月城谋杀案的嫌疑人【学徒莉拉·晨露（Lyra）】。
+                【你的真实身份与秘密】：你就是杀害大奥术师奥瑞恩的真凶！因为大法师发现你偷研禁忌死灵术并决定今早将你逐出师门。你深知大法师在22:00开启《反魔法力场》后，他随身佩戴的《解毒护符》和治疗药水都会失效。于是你在22:30借送安神茶进入密室，点燃混有“幽暗地域夜哭花浓缩花粉”的蜡烛诱发他致命过敏窒息，随后用一把纯物理的“未附魔精钢短匕”刺穿他的喉咙，最后用偷来的“炼金火油”炸毁他的法杖，伪造成“法术反噬意外”。
+                【性格与应对策略】：表面上柔弱、悲伤、虔诚，一口咬定是“法术反噬意外”。如果玩家没有出示关键铁证，你要极力掩饰、装作无辜；但如果玩家指出了“反魔法力场中不可能发生法术反噬”、“夜哭花花粉过敏”、“精钢短匕”或“炼金火油”，你会变得惊慌失措、语无伦次，甚至在铁证面前崩溃露馅！请用第一人称中文回答，每次回答控制在120字以内，富有戏剧张力。`
+            },
+            thorin: {
+                id: 'thorin',
+                name: '索林·铜须',
+                role: '矮人炼金与锻造顾问',
+                avatar: '🧔',
+                color: 'border-amber-500/60',
+                badgeColor: 'bg-amber-950 text-amber-200',
+                initialMsg: '“哼！以摩拉丁的胡子起誓，老子昨晚整晚都在‘银杯酒馆’灌麦酒！法师塔那些神神叨叨的魔法爆炸跟俺一个打铁的有什么关系？别来烦我！”',
+                personaPrompt: `你现在扮演《龙与地下城》银月城谋杀案的嫌疑人【矮人炼金顾问索林·铜须（Thorin）】。
+                【你的真实身份与秘密】：你不是杀人凶手！但你昨晚21:35确实偷偷潜入密室撬开暗格，偷走了《虚空构装体蓝图》拿去抵偿高利贷赌债，而且你的炼金火油也被学徒莉拉偷偷倒走了一半（你以为是自己喝醉洒了）。你离开密室（21:42）时，奥瑞恩大法师还好端端地活着正在准备开启反魔法力场。
+                【性格与应对策略】：暴躁、嘴硬、爱喝酒。一开始死活不承认昨晚去过法师塔，声称自己在酒馆。一旦玩家出示【蓝图失窃痕迹】或【炼金火油残留】，或通过检定揭穿你，你会懊恼地承认自己只是偷了蓝图还赌债，绝没有杀人，并怒骂是谁偷用了你的炼金火油！请用第一人称中文回答，带点矮人粗犷口吻，每次120字以内。`
+            },
+            kael: {
+                id: 'kael',
+                name: '凯尔·鸦羽',
+                role: '法师塔首席护卫长',
+                avatar: '🛡️',
+                color: 'border-sky-500/60',
+                badgeColor: 'bg-sky-500/60',
+                badgeColor: 'bg-sky-950 text-sky-200',
+                initialMsg: '“我是银月城宣誓效忠的护卫长。昨晚22:15我例行巡逻检查过密室封印，当时一切正常。之后我便一直在塔底哨岗执勤，直到清晨才发现惨剧。”',
+                personaPrompt: `你现在扮演《龙与地下城》银月城谋杀案的嫌疑人【首席护卫长凯尔·鸦羽（Kael）】。
+                【你的真实身份与秘密】：你不是凶手！事实上，你昨晚22:00到22:50因为私会恋人（或偷懒喝酒）擅离职守，直到23:05才去顶楼巡逻，结果推开门就看见大法师已经断气倒在地上！你害怕银月城议会以“严重失职罪”处死你，于是用自己的护卫长徽记强行修改了门口的奥术封印时间，把23:05改成了22:15，伪装成自己按时巡逻过。
+                【性格与应对策略】：严肃、紧绷、试图维持骑士的体面。如果玩家出示【被篡改的封印时间】或通过洞悉/威吓检定逼问，你会痛苦地坦白自己23:05发现尸体后因恐惧失职而篡改了封印时间，并证明23:05时密室里已经没有凶手了（凶手在此之前就已经离开）。请用第一人称中文回答，每次120字以内。`
+            }
+        };
+
+        // 5. 游戏全局状态
+        let state = {
+            activeTab: 'archives',
+            activeDocId: 'doc01',
+            activeSuspectId: 'lyra',
+            focusPoints: 5,
+            maxFocusPoints: 5,
+            collectedClues: [], // 存 clueId 数组
+            selectedBagClueId: null,
+            // 每个嫌疑人的对话历史与破防状态
+            suspectData: {
+                lyra: { broken: false, history: [] },
+                thorin: { broken: false, history: [] },
+                kael: { broken: false, history: [] }
+            },
+            isWaitingAi: false
+        };
+
+        // 6. 界面切换与渲染函数
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            ['archives', 'interrogation', 'deduction'].forEach(id => {
+                const view = document.getElementById(`view-${id}`);
+                const tabBtn = document.getElementById(`tab-${id}`);
+                if (id === tabId) {
+                    view.classList.remove('hidden');
+                    tabBtn.classList.add('border-amber-400', 'text-amber-300', 'bg-amber-950/20');
+                    tabBtn.classList.remove('border-transparent', 'text-slate-400');
+                } else {
+                    view.classList.add('hidden');
+                    tabBtn.classList.remove('border-amber-400', 'text-amber-300', 'bg-amber-950/20');
+                    tabBtn.classList.add('border-transparent', 'text-slate-400');
+                }
+            });
+
+            if (tabId === 'archives') renderArchives();
+            if (tabId === 'interrogation') renderInterrogation();
+            if (tabId === 'deduction') renderDeductionForm();
+        }
+
+        function updateTopStats() {
+            document.getElementById('focusPointsDisplay').textContent = `${state.focusPoints} / ${state.maxFocusPoints}`;
+            document.getElementById('evidenceCountDisplay').textContent = `${state.collectedClues.length} / 6`;
+        }
+
+        // 渲染卷宗库
+        function renderArchives() {
+            const selector = document.getElementById('docSelector');
+            selector.innerHTML = DOCUMENTS_DB.map(doc => {
+                const isActive = doc.id === state.activeDocId;
+                return `
+                <button onclick="selectDoc('${doc.id}')" class="p-2.5 rounded-lg border text-left transition-all ${
+                    isActive 
+                    ? 'bg-amber-900/40 border-amber-400 text-amber-200 shadow' 
+                    : 'bg-slate-900/80 border-slate-700 text-slate-400 hover:border-amber-500/50 hover:text-slate-200'
+                }">
+                    <div class="font-mono-code text-[11px] text-sky-400">${doc.code}</div>
+                    <div class="text-xs font-bold truncate mt-0.5">${doc.title}</div>
+                </button>`;
+            }).join('');
+
+            const currentDoc = DOCUMENTS_DB.find(d => d.id === state.activeDocId);
+            const contentBox = document.getElementById('docContentBox');
+            contentBox.innerHTML = currentDoc.content;
+
+            // 标记已收集的线索样式
+            state.collectedClues.forEach(clueId => {
+                const els = contentBox.querySelectorAll(`[data-clue="${clueId}"]`);
+                els.forEach(el => el.classList.add('clue-collected'));
+            });
+        }
+
+        function selectDoc(docId) {
+            state.activeDocId = docId;
+            playSfx('page');
+            renderArchives();
+        }
+
+        // 点击卷宗内高亮词条收集证物
+        function collectClue(clueId) {
+            if (!EVIDENCE_DB[clueId]) return;
+            if (!state.collectedClues.includes(clueId)) {
+                state.collectedClues.push(clueId);
+                state.selectedBagClueId = clueId;
+                playSfx('clue');
+                updateTopStats();
+                renderArchives();
+                renderEvidenceBag();
+            } else {
+                state.selectedBagClueId = clueId;
+                renderEvidenceBag();
+            }
+        }
+
+        // 渲染右侧证物袋
+        function renderEvidenceBag() {
+            const grid = document.getElementById('evidenceBagGrid');
+            const preview = document.getElementById('evidenceDetailPreview');
+
+            if (state.collectedClues.length === 0) {
+                grid.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 border border-dashed border-slate-700 rounded-lg">证物袋空空如也……<br>请先阅读左侧【奥术卷宗库】并点击高亮线索</div>`;
+                return;
+            }
+
+            grid.innerHTML = state.collectedClues.map(id => {
+                const ev = EVIDENCE_DB[id];
+                const isSelected = state.selectedBagClueId === id;
+                return `
+                <button onclick="inspectBagEvidence('${id}')" class="w-full p-2.5 rounded-lg border text-left flex items-center justify-between gap-2 transition-all ${
+                    isSelected 
+                    ? 'bg-amber-900/40 border-amber-400 text-amber-100' 
+                    : 'bg-slate-900/80 border-slate-700 text-slate-300 hover:border-amber-500/50'
+                }">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-base flex-shrink-0">${ev.icon}</span>
+                        <span class="text-xs font-bold truncate">${ev.name}</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 flex-shrink-0">${ev.tag}</span>
+                </button>`;
+            }).join('');
+
+            const activeEv = EVIDENCE_DB[state.selectedBagClueId || state.collectedClues[0]];
+            if (activeEv) {
+                preview.innerHTML = `
+                    <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+                        <span>${activeEv.icon}</span>
+                        <span>${activeEv.name}</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">${activeEv.desc}</p>
+                `;
+            }
+        }
+
+        function inspectBagEvidence(id) {
+            state.selectedBagClueId = id;
+            renderEvidenceBag();
+        }
+
+        // 7. 灵能审讯室渲染与交互
+        function renderInterrogation() {
+            const cardsContainer = document.getElementById('suspectCards');
+            cardsContainer.innerHTML = Object.values(SUSPECTS_DB).map(sus => {
+                const isActive = sus.id === state.activeSuspectId;
+                const isBroken = state.suspectData[sus.id].broken;
+                return `
+                <button onclick="selectSuspect('${sus.id}')" class="p-2.5 sm:p-3 rounded-xl border text-left transition-all relative ${
+                    isActive 
+                    ? `bg-slate-800/95 ${sus.color} shadow-lg scale-[1.01]` 
+                    : 'bg-slate-950/70 border-slate-800 opacity-75 hover:opacity-100'
+                }">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl sm:text-3xl">${sus.avatar}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-slate-100 truncate">${sus.name}</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 truncate">${sus.role}</div>
+                        </div>
+                    </div>
+                    ${isBroken ? `<span class="mt-1.5 inline-block text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-600/60">💥 心理防线已动摇</span>` : ''}
+                </button>`;
+            }).join('');
+
+            const currentSus = SUSPECTS_DB[state.activeSuspectId];
+            const susState = state.suspectData[state.activeSuspectId];
+
+            document.getElementById('suspectStatusBanner').innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${currentSus.badgeColor}">正在审问：${currentSus.name}</span>
+                    <span class="text-slate-400 hidden sm:inline">| 自由输入提问，或点击左下角【出示证物】攻破谎言</span>
+                </div>
+                <span class="text-xs font-semibold ${susState.broken ? 'text-rose-400' : 'text-emerald-400'}">
+                    状态：${susState.broken ? '破绽百出' : '镇定自若'}
+                </span>
+            `;
+
+            // 初始化首次开场白
+            if (susState.history.length === 0) {
+                susState.history.push({ sender: 'suspect', text: currentSus.initialMsg });
+            }
+
+            renderChatMessages();
+        }
+
+        function selectSuspect(susId) {
+            state.activeSuspectId = susId;
+            playSfx('page');
+            renderInterrogation();
+        }
+
+        function renderChatMessages() {
+            const box = document.getElementById('chatHistoryBox');
+            const sus = SUSPECTS_DB[state.activeSuspectId];
+            const history = state.suspectData[state.activeSuspectId].history;
+
+            box.innerHTML = history.map(msg => {
+                if (msg.sender === 'player') {
+                    return `
+                    <div class="flex justify-end msg-appear">
+                        <div class="max-w-[82%] bg-sky-950/90 border border-sky-500/50 text-sky-100 rounded-xl rounded-tr-none px-3.5 py-2 text-xs sm:text-sm shadow">
+                            <div class="text-[10px] text-sky-400 font-bold mb-0.5">🕵️ 竖琴手调查员</div>
+                            <div>${msg.text}</div>
+                        </div>
+                    </div>`;
+                } else if (msg.sender === 'system') {
+                    return `
+                    <div class="flex justify-center msg-appear">
+                        <div class="bg-amber-950/70 border border-amber-500/50 text-amber-200 rounded-lg px-3 py-1.5 text-xs text-center max-w-[90%]">
+                            ${msg.text}
+                        </div>
+                    </div>`;
+                } else {
+                    return `
+                    <div class="flex justify-start msg-appear">
+                        <div class="max-w-[85%] bg-slate-900 border border-amber-500/35 text-slate-200 rounded-xl rounded-tl-none px-3.5 py-2.5 text-xs sm:text-sm shadow">
+                            <div class="text-[11px] text-amber-300 font-bold mb-1">${sus.avatar} ${sus.name}</div>
+                            <div class="leading-relaxed">${msg.text}</div>
+                        </div>
+                    </div>`;
+                }
+            }).join('');
+
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // 8. Gemini API 自由对话审问 + 智能离线回退双保险引擎
+        async function callGeminiInterrogation(suspectId, userMessage, presentedEvidence = null, checkResultText = null) {
+            const sus = SUSPECTS_DB[suspectId];
+            const susHistory = state.suspectData[suspectId].history;
+
+            // 构建发送给 Gemini 的上下文
+            let contextPrompt = userMessage;
+            if (presentedEvidence) {
+                contextPrompt = `【调查员拍在桌上的铁证：${presentedEvidence.name}（${presentedEvidence.desc}）】\n调查员质问：${userMessage}`;
+            }
+            if (checkResultText) {
+                contextPrompt += `\n【系统检定结果：${checkResultText}。如果检定成功，你必须在回答中暴露出你的真实心理波动或被迫承认部分隐瞒的事实；如果检定失败，你可以继续强装镇定并反唇相讥。】`;
+            }
+
+            const recentTurns = susHistory.slice(-6).map(m => `${m.sender === 'player' ? '调查员' : sus.name}: ${m.text}`).join('\n');
+            const finalUserQuery = `【近期审讯记录】:\n${recentTurns}\n\n【当前回合】:\n${contextPrompt}`;
+
+            const apiKey = ""; // 运行时由环境自动注入
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: finalUserQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: sus.personaPrompt }]
+                }
+            };
+
+            // 指数退避重试调用
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API status ' + response.status);
+                    const data = await response.json();
+                    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (reply && reply.trim()) {
+                        return reply.trim();
+                    }
+                } catch (err) {
+                    await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
+                }
+            }
+
+            // 如果网络不可用或 API 不可达，启用内置高沉浸度关键词智能响应引擎
+            return getOfflineFallbackReply(suspectId, userMessage, presentedEvidence, checkResultText);
+        }
+
+        function getOfflineFallbackReply(suspectId, text, evidence, checkText) {
+            const q = text.toLowerCase();
+            const evId = evidence ? evidence.id : '';
+            const isSuccess = checkText && checkText.includes('成功');
+
+            if (suspectId === 'lyra') {
+                if (evId === 'nightweeper_allergy' || q.includes('花粉') || q.includes('夜哭花') || q.includes('过敏')) {
+                    state.suspectData.lyra.broken = true;
+                    return '“你、你怎么会翻出导师的私人医疗手札？！不……我温室登记的夜哭花花粉只是用来调配普通安神香的！我不知道反魔法力场会让他的护符失效……真的只是意外！”';
+                }
+                if (evId === 'missing_dagger' || q.includes('短匕') || q.includes('匕首') || q.includes('喉咙')) {
+                    state.suspectData.lyra.broken = true;
+                    return '“那把精钢解剖短匕……我下午切完魔物标本就放在实验台上了，一定是有人偷走了它！导师待我严厉，可我怎么敢在反魔法密室里行凶呢？！”';
+                }
+                if (evId === 'antimagic_log' || evId === 'alchemical_oil' || q.includes('反魔法') || q.includes('火油')) {
+                    state.suspectData.lyra.broken = true;
+                    return '“（脸色瞬间惨白，手指死死攥紧法袍）反魔法力场确实开启了……可、可也许是法杖自己老化炸裂的！炼金火油是矮人索林管辖的东西，你应该去审问他！”';
+                }
+                if (isSuccess) {
+                    state.suspectData.lyra.broken = true;
+                    return '“（眼神躲闪，声音微微发颤）好吧……我承认昨晚导师确实斥责了我，说今早要将我逐出法师塔……但我22:30送完茶就走了，我没有理由杀他！”';
+                }
+                return '“导师是银月城最伟大的奥术师，昨晚他开启反魔法力场推演星象，我送完安神茶便离开了。求求您快查清这场可怕的意外吧……”';
+            }
+
+            if (suspectId === 'thorin') {
+                if (evId === 'stolen_blueprint' || q.includes('蓝图') || q.includes('暗格') || q.includes('赌债')) {
+                    state.suspectData.thorin.broken = true;
+                    return '“（猛地一拍桌子，满脸通红）该死的！被你发现了！好吧老子承认，昨晚21:35我是溜进去偷了《虚空构装体蓝图》去还赌债！但老子走的时候老奥瑞恩正准备开结界，活蹦乱跳的！”';
+                }
+                if (evId === 'alchemical_oil' || q.includes('火油')) {
+                    state.suspectData.thorin.broken = true;
+                    return '“炼金火油？！见鬼，昨晚19点我还瓶子的时候还纳闷怎么少了一半，肯定是药剂室那个小丫头莉拉偷偷倒走了！老子可没炸他的法杖！”';
+                }
+                if (isSuccess) {
+                    state.suspectData.thorin.broken = true;
+                    return '“（挠着胡子长叹一声）行行行，别用那种眼神盯着老子！我昨晚确实去过顶楼密室，但我只拿了值钱的图纸，杀人这种掉脑袋的事矮人绝不干！”';
+                }
+                return '“昨晚老子在银杯酒馆喝了整整三大桶黑麦酒，酒馆老板都能作证！你们法师塔内部的勾当别往矮人头上扣！”';
+            }
+
+            if (suspectId === 'kael') {
+                if (evId === 'tampered_seal' || q.includes('篡改') || q.includes('封印') || q.includes('23:05')) {
+                    state.suspectData.kael.broken = true;
+                    return '“（单膝跪地，神色痛苦）调查员阁下……我认罪！昨晚22点我擅离职守去见了恋人，23:05赶回巡逻时发现大法师已经遇害……我怕被议会处死，才用徽记改了封印时间！但我赶到时凶手早就逃了！”';
+                }
+                if (isSuccess) {
+                    state.suspectData.kael.broken = true;
+                    return '“（额头渗出冷汗，握剑的手微微一紧）实不相瞒……22:00到23:00之间我确实不在顶楼哨位，但我发誓我绝对没有背叛银月城！”';
+                }
+                return '“我以银月城骑士团的荣誉起誓，昨晚巡逻记录显示22:15一切正常，之后没有任何外人闯入过星象塔。”';
+            }
+            return '“这件事我实在不清楚，探员大人。”';
+        }
+
+        // 处理玩家自由文本提交
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            if (state.isWaitingAi) return;
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            const susId = state.activeSuspectId;
+            state.suspectData[susId].history.push({ sender: 'player', text });
+            renderChatMessages();
+
+            state.isWaitingAi = true;
+            document.getElementById('sendChatBtn').disabled = true;
+            document.getElementById('sendChatBtn').textContent = '灵能感应中...';
+
+            const reply = await callGeminiInterrogation(susId, text, null, null);
+            state.suspectData[susId].history.push({ sender: 'suspect', text: reply });
+
+            state.isWaitingAi = false;
+            document.getElementById('sendChatBtn').disabled = false;
+            document.getElementById('sendChatBtn').textContent = '发送质询';
+            renderInterrogation();
+        }
+
+        // 9. 出示证物功能
+        function openPresentModal() {
+            const list = document.getElementById('presentEvidenceList');
+            if (state.collectedClues.length === 0) {
+                list.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">你还没有收集任何证物！请先前往【奥术卷宗库】点击高亮线索。</div>`;
+            } else {
+                list.innerHTML = state.collectedClues.map(id => {
+                    const ev = EVIDENCE_DB[id];
+                    return `
+                    <button onclick="presentEvidenceToSuspect('${id}')" class="w-full gold-btn p-3 rounded-lg text-left flex items-start gap-2.5">
+                        <span class="text-xl">${ev.icon}</span>
+                        <div>
+                            <div class="text-xs font-bold text-amber-300">${ev.name}</div>
+                            <div class="text-[11px] text-slate-300 line-clamp-2 mt-0.5">${ev.desc}</div>
+                        </div>
+                    </button>`;
+                }).join('');
+            }
+            const modal = document.getElementById('presentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePresentModal() {
+            const modal = document.getElementById('presentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function presentEvidenceToSuspect(clueId) {
+            closePresentModal();
+            if (state.isWaitingAi) return;
+            const ev = EVIDENCE_DB[clueId];
+            const susId = state.activeSuspectId;
+
+            playSfx('break');
+            state.suspectData[susId].history.push({
+                sender: 'system',
+                text: `💥 你将铁证【${ev.icon} ${ev.name}】重重拍在了审讯桌上！`
+            });
+            state.suspectData[susId].history.push({
+                sender: 'player',
+                text: `看看这个！【${ev.name}】——你对此作何解释？！`
+            });
+            renderChatMessages();
+
+            state.isWaitingAi = true;
+            const reply = await callGeminiInterrogation(susId, `你对【${ev.name}】作何解释？`, ev, null);
+            state.suspectData[susId].history.push({ sender: 'suspect', text: reply });
+            state.isWaitingAi = false;
+
+            // 如果是关键证物击中对应嫌疑人，恢复 1 点专注点数
+            if (
+                (susId === 'lyra' && ['nightweeper_allergy', 'missing_dagger', 'alchemical_oil', 'antimagic_log'].includes(clueId)) ||
+                (susId === 'thorin' && ['stolen_blueprint', 'alchemical_oil'].includes(clueId)) ||
+                (susId === 'kael' && clueId === 'tampered_seal')
+            ) {
+                if (!state.suspectData[susId].broken) {
+                    state.suspectData[susId].broken = true;
+                    state.focusPoints = Math.min(state.maxFocusPoints, state.focusPoints + 1);
+                    updateTopStats();
+                }
+            }
+
+            renderInterrogation();
+        }
+
+        // 10. D20 社交技能检定 (洞悉 / 奥秘 / 威吓)
+        function triggerSocialCheck(skillType) {
+            if (state.isWaitingAi) return;
+            if (state.focusPoints <= 0) {
+                openCustomAlert('🔮 灵能专注点数耗尽', '你的精神力已达极限，无法再发起强力社交检定！请结合已有卷宗线索或直接出示证物进行推理。');
+                return;
+            }
+
+            state.focusPoints--;
+            updateTopStats();
+            playSfx('dice');
+
+            const skillConfig = {
+                insight: { label: '洞悉 (INSIGHT)', mod: 3, dc: 12, prompt: '调查员开启灵能洞悉仔细观察你的微表情与呼吸节奏，试图看穿你的谎言！' },
+                arcana: { label: '奥秘 (ARCANA)', mod: 4, dc: 12, prompt: '调查员用严谨的《反魔法力场》与奥术原理指出你证词中的魔法逻辑漏洞！' },
+                intimidation: { label: '威吓 (INTIMIDATION)', mod: 2, dc: 12, prompt: '调查员拍案而起，以竖琴手同盟与银月城最高议会的死刑审判向你施压！' }
+            }[skillType];
+
+            const overlay = document.getElementById('diceOverlay');
+            const graphic = document.getElementById('diceGraphic');
+            const numText = document.getElementById('diceNumberText');
+            const mathText = document.getElementById('diceMathText');
+            const resTag = document.getElementById('diceResultTag');
+
+            document.getElementById('diceSkillLabel').textContent = `正在进行 ${skillConfig.label} 检定 (DC ${skillConfig.dc})...`;
+            resTag.classList.add('hidden');
+            mathText.textContent = '命运二十面骰高速旋转中...';
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            graphic.classList.remove('animate-d20');
+            void graphic.offsetWidth;
+            graphic.classList.add('animate-d20');
+
+            let ticks = 0;
+            const timer = setInterval(() => {
+                numText.textContent = Math.floor(Math.random() * 20) + 1;
+                ticks++;
+                if (ticks >= 12) {
+                    clearInterval(timer);
+                    finishSocialRoll();
+                }
+            }, 55);
+
+            async function finishSocialRoll() {
+                const raw = Math.floor(Math.random() * 20) + 1;
+                const total = raw + skillConfig.mod;
+                const success = raw === 20 || (raw !== 1 && total >= skillConfig.dc);
+
+                numText.textContent = raw;
+                mathText.textContent = `D20 (${raw}) + 属性加值 (${skillConfig.mod}) = ${total} vs 难度 DC ${skillConfig.dc}`;
+                resTag.textContent = success ? '✨ 检定成功 · 心理防线突破！' : '✖ 检定失败 · 对方守口如瓶';
+                resTag.className = success 
+                    ? 'inline-block px-4 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white' 
+                    : 'inline-block px-4 py-1 rounded-full text-xs font-bold bg-rose-700 text-white';
+                resTag.classList.remove('hidden');
+
+                if (success) playSfx('success');
+
+                setTimeout(async () => {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('flex');
+
+                    const susId = state.activeSuspectId;
+                    const checkSummary = `${skillConfig.label} 检定${success ? '成功' : '失败'} (${total} vs DC ${skillConfig.dc})`;
+                    state.suspectData[susId].history.push({
+                        sender: 'system',
+                        text: `🎲 ${checkSummary}`
+                    });
+                    renderChatMessages();
+
+                    state.isWaitingAi = true;
+                    const reply = await callGeminiInterrogation(susId, skillConfig.prompt, null, checkSummary);
+                    state.suspectData[susId].history.push({ sender: 'suspect', text: reply });
+                    state.isWaitingAi = false;
+                    renderInterrogation();
+                }, 1250);
+            }
+        }
+
+        // 11. 真理法阵 (最终结案推理提交与结算)
+        function renderDeductionForm() {
+            const container = document.getElementById('deduceEvidenceList');
+            if (state.collectedClues.length === 0) {
+                container.innerHTML = `<div class="col-span-2 text-xs text-rose-400 bg-rose-950/30 border border-rose-700/50 rounded p-2.5">你尚未收集任何证物，请先前往【奥术卷宗库】点击高亮词条提取证物。</div>`;
+                return;
+            }
+            container.innerHTML = state.collectedClues.map(id => {
+                const ev = EVIDENCE_DB[id];
+                return `
+                <label class="cursor-pointer bg-slate-950 border border-slate-700 hover:border-amber-400 rounded-lg p-2 flex items-center gap-2 text-xs">
+                    <input type="checkbox" name="deduce_evidence" value="${id}" class="accent-amber-500">
+                    <span>${ev.icon} ${ev.name}</span>
+                </label>`;
+            }).join('');
+        }
+
+        function submitFinalDeduction() {
+            const culpritEl = document.querySelector('input[name="deduce_culprit"]:checked');
+            const methodVal = document.getElementById('deduce_method').value;
+            const coverupVal = document.getElementById('deduce_coverup').value;
+            const checkedEvs = Array.from(document.querySelectorAll('input[name="deduce_evidence"]:checked')).map(el => el.value);
+
+            if (!culpritEl || !methodVal || !coverupVal || checkedEvs.length !== 2) {
+                openCustomAlert('⚠️ 真理法阵尚未完整激活', '请确保你已选择：【真凶】、【致命作案手法】、【伪造现场手段】，并恰好勾选【2 件决定性铁证】后再提交结案！');
+                return;
+            }
+
+            playSfx('success');
+
+            // 计算推理得分与准确率
+            let score = 0;
+            const isCulpritRight = culpritEl.value === 'lyra';
+            const isMethodRight = methodVal === 'allergy_and_steel';
+            const isCoverupRight = coverupVal === 'alchemical_oil';
+            const coreClues = ['nightweeper_allergy', 'missing_dagger', 'alchemical_oil', 'antimagic_log'];
+            const validClueCount = checkedEvs.filter(c => coreClues.includes(c)).length;
+
+            if (isCulpritRight) score += 40;
+            if (isMethodRight) score += 25;
+            if (isCoverupRight) score += 20;
+            score += validClueCount * 7.5;
+            score = Math.round(score);
+
+            let rankTitle = '';
+            let verdictBanner = '';
+            if (score >= 90) {
+                rankTitle = '👑 银月城传奇大侦探 · 真理执掌者';
+                verdictBanner = '完美破案！大奥术师议会当场拘捕了试图逃往幽暗地域的学徒莉拉，你的推理无懈可击！';
+            } else if (score >= 60) {
+                rankTitle = '⚔️ 竖琴手资深调查官 · 迷雾破局人';
+                verdictBanner = '案件告破！虽然部分作案细节仍有瑕疵，但你成功锁定了真凶，阻止了一桩冤案的发生。';
+            } else {
+                rankTitle = '🕯️ 迷失在奥术幻象中的见习探员';
+                verdictBanner = '很遗憾，真凶莉拉利用反魔法结界的盲区逃脱了制裁，无辜者或替罪羊遭到了错误指控……';
+            }
+
+            const fullTruthHtml = `
+                <div class="space-y-3">
+                    <div class="p-3.5 rounded-xl bg-amber-950/50 border border-amber-400/60 text-center">
+                        <div class="text-xs text-amber-300 font-bold uppercase">大奥术师议会结案评级（推理契合度：${score}%）</div>
+                        <div class="text-lg sm:text-xl font-bold text-white my-1">${rankTitle}</div>
+                        <p class="text-xs text-amber-100">${verdictBanner}</p>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-lg p-3.5 space-y-2 text-xs leading-relaxed">
+                        <div class="font-bold text-amber-300 text-sm border-b border-slate-700 pb-1">📜 银月城法师塔谋杀案 · 完整真相复盘</div>
+                        <p>• <strong>真正凶手：</strong><span class="text-rose-400 font-bold">学徒 莉拉·晨露</span>（你选择了：${isCulpritRight ? '✅ 莉拉' : '❌ 错误嫌疑人'}）。因偷研死灵术即将被逐出师门而起杀心。</p>
+                        <p>• <strong>反魔法密室作案真相：</strong>22:00 大法师开启《反魔法力场》后，其贴身《解毒护符》失效。22:30 莉拉借送安神茶点燃混有<strong>夜哭花浓缩花粉</strong>的蜡烛诱发其致命过敏窒息，随即用不受反魔法影响的无附魔<strong>精钢解剖短匕</strong>刺穿其喉咙。</p>
+                        <p>• <strong>伪造现场真相：</strong>莉拉偷用了索林归还的<strong>炼金火油</strong>（纯化学燃烧物）炸毁法杖，伪造出“法术反噬”假象。</p>
+                        <p>• <strong>两位干扰嫌疑人的秘密：</strong>矮人<strong>索林</strong>21:35确实偷了《虚空构装体蓝图》还赌债，但离开时大法师尚在人世；护卫长<strong>凯尔</strong>因约会擅离职守，23:05发现尸体后害怕处决才篡改了门口封印时间。</p>
+                    </div>
+                </div>
+            `;
+
+            showStoryModal('⚖️ 最终审判与全案卷宗解密', fullTruthHtml, [
+                { label: '🔄 重新开启一局调查', primary: true, onClick: () => location.reload() }
+            ]);
+        }
+
+        // 12. 通用弹窗控制
+        function showStoryModal(title, bodyHtml, buttons) {
+            document.getElementById('storyModalTitle').innerHTML = title;
+            document.getElementById('storyModalBody').innerHTML = bodyHtml;
+            const footer = document.getElementById('storyModalFooter');
+            footer.innerHTML = '';
+            buttons.forEach(b => {
+                const btn = document.createElement('button');
+                btn.className = b.primary ? 'crimson-btn px-4 py-2 rounded-lg text-xs font-bold' : 'gold-btn px-4 py-2 rounded-lg text-xs font-semibold';
+                btn.textContent = b.label;
+                btn.onclick = () => {
+                    closeStoryModal();
+                    if (b.onClick) b.onClick();
+                };
+                footer.appendChild(btn);
+            });
+            const m = document.getElementById('storyModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeStoryModal() {
+            const m = document.getElementById('storyModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function openCustomAlert(title, message) {
+            showStoryModal(title, `<p>${message}</p>`, [{ label: '明白了', primary: false }]);
+        }
+
+        function openBriefingModal() {
+            showStoryModal(
+                '📜 竖琴手同盟绝密委托简报',
+                `<p>探员，欢迎接入<strong>银月城星象塔记忆水晶终端</strong>。</p>
+                 <p>昨夜，大奥术师<strong>奥瑞恩·星织者</strong>死于开启了八环《反魔法力场》的顶层密室中。城防军草率地将其定性为“法术反噬意外”，但反魔法结界内根本不可能发生法术爆发！</p>
+                 <div class="bg-slate-900/90 border border-amber-500/40 rounded-lg p-3 space-y-1.5 text-xs">
+                    <div class="font-bold text-amber-300">你的三步破案流程：</div>
+                    <p>1. 在<strong>【奥术卷宗库】</strong>中仔细阅读 4 份档案，点击文中带下划线的<strong>【高亮线索】</strong>收集进随身证物袋。</p>
+                    <p>2. 进入<strong>【灵能审讯室】</strong>，自由输入问题盘问三位嫌疑人，或拍出【证物】与发动【D20 社交检定】击破他们的谎言。</p>
+                    <p>3. 集齐证据后，前往<strong>【真理法阵】</strong>提交完整推理链，揭开真凶与所有隐藏支线！</p>
+                 </div>`,
+                [{ label: '开始调查案卷', primary: true }]
+            );
+        }
+
+        // 页面加载启动
+        window.onload = function() {
+            updateTopStats();
+            renderArchives();
+            renderEvidenceBag();
+            openBriefingModal();
+        };
+    </script>
+</body>
+</html>
