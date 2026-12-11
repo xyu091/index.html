@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收藏家编年史：暮色林与银月城 | 奇幻收藏与城镇探索</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js 合成音效与柔和 BGM（零外部音频文件依赖） -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- 中世纪奇幻衬线与等宽字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #0b0e13;
+            --panel-slate: #131822;
+            --gold-trim: #c9a24b;
+            --gold-bright: #f5d78e;
+            --forest-jade: #22c55e;
+            --arcane-cyan: #38bdf8;
+            --parchment-light: #f2e6ce;
+            --parchment-mid: #e1cfa9;
+            --parchment-dark: #c7b082;
+            --ink-brown: #24180f;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(34, 197, 94, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 84% 20%, rgba(201, 162, 75, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.06) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, rgba(201, 162, 75, 0.025) 0px, rgba(201, 162, 75, 0.025) 1px, transparent 1px, transparent 36px),
+                repeating-linear-gradient(90deg, rgba(201, 162, 75, 0.025) 0px, rgba(201, 162, 75, 0.025) 1px, transparent 1px, transparent 36px);
+            color: #e6dfd1;
+            font-family: 'Noto Serif SC', Georgia, serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', 'Noto Serif SC', serif; }
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+        .obsidian-card {
+            background: linear-gradient(165deg, rgba(21, 27, 39, 0.96) 0%, rgba(12, 16, 23, 0.98) 100%);
+            border: 1px solid rgba(201, 162, 75, 0.42);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), inset 0 0 24px rgba(201, 162, 75, 0.05);
+        }
+
+        .parchment-card {
+            background: linear-gradient(145deg, var(--parchment-light) 0%, var(--parchment-mid) 55%, var(--parchment-dark) 100%);
+            color: var(--ink-brown);
+            border: 2px solid #8a662b;
+            box-shadow: inset 0 0 40px rgba(122, 86, 28, 0.25), 0 10px 26px rgba(0, 0, 0, 0.55);
+        }
+
+        @keyframes guidePulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(245, 215, 142, 0.65), 0 0 18px rgba(201, 162, 75, 0.45);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(245, 215, 142, 0), 0 0 28px rgba(245, 215, 142, 0.85);
+                transform: scale(1.025);
+            }
+        }
+
+        .guide-beacon {
+            animation: guidePulse 1.9s infinite ease-in-out;
+        }
+
+        @keyframes floatMote {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+            50% { transform: translateY(-10px) translateX(6px); opacity: 0.95; }
+        }
+
+        .mote-float {
+            animation: floatMote 3.8s ease-in-out infinite;
+        }
+
+        @keyframes sceneEnter {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scene-enter {
+            animation: sceneEnter 0.4s ease-out forwards;
+        }
+
+        @keyframes diceSpin {
+            0% { transform: rotate(0deg) scale(0.85); }
+            35% { transform: rotate(150deg) scale(1.2); }
+            70% { transform: rotate(280deg) scale(0.95); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .dice-spin {
+            animation: diceSpin 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #352917 0%, #1e160b 100%);
+            border: 1px solid #d4af5a;
+            color: #f9e2a6;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            background: linear-gradient(180deg, #4b391e 0%, #2b2010 100%);
+            box-shadow: 0 0 16px rgba(212, 175, 90, 0.4);
+            color: #fffbeb;
+            transform: translateY(-1px);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #134e32 0%, #092c1b 100%);
+            border: 1px solid #34d399;
+            color: #d1fae5;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-emerald:hover:not(:disabled) {
+            background: linear-gradient(180deg, #1a6944 0%, #0e3f27 100%);
+            box-shadow: 0 0 16px rgba(52, 211, 153, 0.38);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-arcane {
+            background: linear-gradient(180deg, #102a46 0%, #081829 100%);
+            border: 1px solid #38bdf8;
+            color: #e0f2fe;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-arcane:hover:not(:disabled) {
+            background: linear-gradient(180deg, #183e66 0%, #0c233b 100%);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
+            color: #ffffff;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.35); }
+        ::-webkit-scrollbar-thumb { background: rgba(201, 162, 75, 0.45); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(201, 162, 75, 0.75); }
+    </style>
+</head>
+<body class="p-2.5 sm:p-4 md:p-6 flex flex-col items-center selection:bg-amber-700 selection:text-amber-50" onclick="ensureBgmStarted()">
+
+    <!-- 顶部栏：编年史标题 + 快捷导航与音效/BGM -->
+    <header class="w-full max-w-7xl obsidian-card rounded-xl px-4 py-3 mb-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-950/60 border border-amber-400/70 flex items-center justify-center flex-shrink-0 shadow-inner">
+                <svg class="w-7 h-7 text-amber-300" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>
+                    <polygon points="32,7 38,26 57,32 38,38 32,57 26,38 7,32 26,26" stroke="#34d399" stroke-width="1.8" fill="rgba(52,211,153,0.14)"/>
+                    <circle cx="32" cy="32" r="4.5" fill="#f5d78e"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h1 class="text-lg sm:text-xl md:text-2xl font-bold tracking-wider text-amber-300">
+                        收藏家编年史：暮色林与银月城
+                    </h1>
+                    <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50">
+                        COLLECTOR CHRONICLE
+                    </span>
+                </div>
+                <p id="phaseSubtitle" class="text-xs text-slate-400">
+                    第一章 · 游走于古道与秘境之间的奇珍收藏家
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+            <div class="bg-slate-900/90 border border-amber-500/40 rounded-lg px-3 py-1.5 text-xs flex items-center gap-1.5">
+                <span class="text-amber-300 font-bold">🪙 金币 GP:</span>
+                <span id="topGold" class="font-cinzel font-bold text-amber-200 text-sm">185</span>
+            </div>
+            <div class="bg-slate-900/90 border border-rose-500/40 rounded-lg px-3 py-1.5 text-xs flex items-center gap-1.5">
+                <span class="text-rose-300 font-bold">❤️ HP:</span>
+                <span id="topHp" class="font-cinzel font-bold text-rose-200 text-sm">28/28</span>
+            </div>
+            <button id="quickBagBtn" onclick="openPackScene()" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">
+                <span>🎒</span>
+                <span>收藏行囊 (<span id="topBagCount">4</span>)</span>
+            </button>
+            <button id="quickMapBtn" onclick="openTreasureMapScene()" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">
+                <span>🗺️</span>
+                <span>藏宝图</span>
+            </button>
+            <button id="bgmToggleBtn" onclick="event.stopPropagation(); toggleBgm();" class="btn-emerald px-3 py-1.5 rounded-lg text-xs font-semibold">
+                🎵 轻柔BGM：开
+            </button>
+            <button id="soundToggleBtn" onclick="event.stopPropagation(); toggleSound();" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-semibold">
+                🔊 音效开
+            </button>
+            <button onclick="resetChronicle()" class="btn-gold px-2.5 py-1.5 rounded-lg text-xs" title="重新开始旅程">
+                ↺
+            </button>
+        </div>
+    </header>
+
+    <!-- 主布局：左侧 8 列（核心场景舞台），右侧 4 列（收藏家档案卡 + D20 骰台 + 旅途手记） -->
+    <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <section id="stageContainer" class="lg:col-span-8 obsidian-card rounded-xl p-4 sm:p-6 min-h-[620px] flex flex-col justify-between scene-enter">
+        </section>
+
+        <aside class="lg:col-span-4 space-y-4 flex flex-col">
+
+            <!-- 收藏家档案卡（默认收藏家，无固定姓名） -->
+            <div class="obsidian-card rounded-xl p-4">
+                <div class="flex items-start justify-between border-b border-amber-500/30 pb-2.5 mb-3">
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">
+                            默认身份 · 奇珍收藏家
+                        </div>
+                        <h2 id="cardTitle" class="text-base sm:text-lg font-bold text-amber-300 mt-0.5">
+                            收藏家
+                        </h2>
+                        <p id="cardSubtitle" class="text-xs text-slate-400">待定种族 · 4级 旅途行吟与古物学者 · 中立善良</p>
+                    </div>
+                    <span id="cardAc" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-200">
+                        AC 14
+                    </span>
+                </div>
+
+                <!-- 六大属性 -->
+                <div id="statsGrid" class="grid grid-cols-6 gap-1.5 text-center mb-3">
+                    <!-- 动态渲染 -->
+                </div>
+
+                <!-- 收藏家随身藏品快览 -->
+                <div class="text-xs font-bold text-amber-200/90 mb-1.5 flex items-center justify-between">
+                    <span>💎 行囊贵重藏品</span>
+                    <button onclick="openPackScene()" class="text-[11px] text-sky-300 hover:underline">查看全部 ➔</button>
+                </div>
+                <div id="sidebarRelicsList" class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5">
+                </div>
+            </div>
+
+            <!-- D20 命运骰台 -->
+            <div class="obsidian-card rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">🎲 D20 命运与检定台</span>
+                    <button onclick="rollFreeD20()" class="btn-arcane px-2.5 py-1 rounded text-[11px] font-bold">
+                        试投 D20
+                    </button>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-950/85 border border-slate-800 rounded-lg p-2.5">
+                    <div id="d20Badge" class="w-12 h-12 rounded-xl bg-amber-950/70 border border-amber-400/70 flex items-center justify-center font-cinzel font-black text-lg text-amber-300 flex-shrink-0">
+                        20
+                    </div>
+                    <div class="min-w-0">
+                        <div id="d20StatusTitle" class="text-xs font-bold text-slate-100 truncate">
+                            收藏家的直觉蓄势待发
+                        </div>
+                        <div id="d20StatusDesc" class="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                            在银月城与奇闻探索中，你将面临鉴宝、察言观色或古迹破解检定。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 收藏家旅途手记 -->
+            <div class="obsidian-card rounded-xl p-4 flex-1 flex flex-col">
+                <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-2">
+                    📖 收藏家旅途手记
+                </h3>
+                <ul id="journalLog" class="text-xs text-slate-300 space-y-1.5 max-h-44 overflow-y-auto pr-1 flex-1">
+                </ul>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- 迈出森林后弹出的种族介绍与自选模态框 -->
+    <div id="raceModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="obsidian-card max-w-3xl w-full rounded-xl p-5 sm:p-6 space-y-4 border border-amber-400/70 my-auto">
+            <div class="border-b border-amber-500/35 pb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-mono-code text-emerald-400 uppercase tracking-wider">STEP OUT OF THE WOODS · 迈出森林的第一步</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">
+                        林风轻拂，选择你的收藏家种族
+                    </h3>
+                </div>
+                <span class="text-xs px-3 py-1 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-200">
+                    当前身份：收藏家
+                </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                你收起藏宝图，迈出暮色翠林最后一道树影，银月城的钟声与市集暖光就在前方。在踏入城门前，先听听各族的传承简介，为这位<strong>收藏家</strong>挑一个契合你心意的种族吧：
+            </p>
+
+            <div id="raceCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1">
+                <!-- 动态渲染种族卡片 -->
+            </div>
+
+            <div id="selectedRacePreview" class="parchment-card rounded-xl p-3.5 text-xs sm:text-sm">
+                <!-- 当前选中种族详述 -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-500/25">
+                <span class="text-xs text-slate-400">
+                    确认种族后，将正式揭开银月城各族居民风貌与城市地图。
+                </span>
+                <button onclick="confirmRaceAndEnterSilvermoon()" class="btn-emerald guide-beacon px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+                    <span>✨</span>
+                    <span>以此种族踏入银月城</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 《收藏家编年史：暮色林与银月城》
+         * ============================================================================
+         */
+
+        // 1. 可选种族库
+        const RACES = [
+            {
+                id: 'high_elf',
+                name: '精灵 (Elf)',
+                icon: '🧝',
+                bonusText: '敏捷 +2 · 感知 +1',
+                statBonus: { dex: 2, wis: 1 },
+                acBonus: 0,
+                hpBonus: 0,
+                summary: '寿元悠长、敏锐优雅的林泽与星夜之民，擅长察觉微光与古老符文。',
+                detail: '精灵对魔法与自然灵韵有着天然共鸣，夜色中视物清晰，在鉴赏远古精灵器物与聆听风语时往往比旁人更快捕捉线索。'
+            },
+            {
+                id: 'hill_dwarf',
+                name: '矮人 (Dwarf)',
+                icon: '🧔',
+                bonusText: '体质 +2 · 感知 +1',
+                statBonus: { con: 2, wis: 1 },
+                acBonus: 0,
+                hpBonus: 4,
+                summary: '坚韧沉稳、精通石工与锻造的山地氏族，体魄结实且眼力老道。',
+                detail: '矮人对金属纯度、机关暗槽与石料工艺有着惊人的直觉，随身行囊再沉重也能稳步前行，且生命力更为顽强。'
+            },
+            {
+                id: 'halfling',
+                name: '半身人 (Halfling)',
+                icon: '🍀',
+                bonusText: '敏捷 +2 · 魅力 +1',
+                statBonus: { dex: 2, cha: 1 },
+                acBonus: 1,
+                hpBonus: 0,
+                summary: '身形轻巧、乐观机敏的旅路行者，总能在关键时刻逢凶化吉。',
+                detail: '半身人步伐轻盈、笑容亲和，既能悄无声息地靠近隐秘角落，也极易在酒馆与市集中赢得各族居民的信任。'
+            },
+            {
+                id: 'rock_gnome',
+                name: '侏儒 (Gnome)',
+                icon: '⚙️',
+                bonusText: '智力 +2 · 体质 +1',
+                statBonus: { int: 2, con: 1 },
+                acBonus: 0,
+                hpBonus: 2,
+                summary: '好奇心旺盛、痴迷奇巧机关与秘闻的发明家，脑洞与学识俱佳。',
+                detail: '侏儒对精密齿轮、星象仪盘和奥术古物充满热情，面对复杂机关与古卷谜题时总能提出令人眼前一亮的推论。'
+            },
+            {
+                id: 'dragonborn',
+                name: '龙裔 (Dragonborn)',
+                icon: '🐉',
+                bonusText: '力量 +2 · 魅力 +1',
+                statBonus: { str: 2, cha: 1 },
+                acBonus: 1,
+                hpBonus: 4,
+                summary: '身披龙鳞、骄傲庄重的龙脉后裔，自带古老威仪与坚毅气场。',
+                detail: '龙裔拥有高贵的血统与沉稳气度，在奇珍交涉与面对古老守护机制时，往往能展现出令人敬畏的从容。'
+            },
+            {
+                id: 'tiefling',
+                name: '提夫林 (Tiefling)',
+                icon: ' Horn',
+                iconEmoji: '😈',
+                bonusText: '魅力 +2 · 智力 +1',
+                statBonus: { cha: 2, int: 1 },
+                acBonus: 0,
+                hpBonus: 0,
+                summary: '额生双角、气质神秘的异界血脉者，善于洞察人心与隐秘契约。',
+                detail: '提夫林熟悉阴影中的耳语与交易规则，擅长与各色奇人打交道，在打听隐秘传闻与破解奥术谜团时游刃有余。'
+            }
+        ];
+
+        // 2. 音效与柔和 BGM 系统 (Tone.js)
+        let soundEnabled = true;
+        let bgmEnabled = true;
+        let audioReady = false;
+        let bgmStarted = false;
+        let bgmLoop = null;
+        let bgmSynth = null;
+
+        async function initAudioContext() {
+            if (!audioReady && typeof Tone !== 'undefined') {
+                try {
+                    await Tone.start();
+                    audioReady = true;
+                } catch (e) {}
+            }
+        }
+
+        function startSoftBgm() {
+            if (!bgmEnabled || typeof Tone === 'undefined' || bgmStarted) return;
+            try {
+                const filter = new Tone.Filter(950, 'lowpass').toDestination();
+                const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).connect(filter);
+                bgmSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 1.1, decay: 1.4, sustain: 0.5, release: 2.2 }
+                }).connect(reverb);
+                bgmSynth.volume.value = -22;
+
+                // 柔和宁静的奇幻五声音阶/和弦琶音循环
+                const chords = [
+                    ['D4', 'A4', 'F#5'],
+                    ['B3', 'F#4', 'D5'],
+                    ['G3', 'D4', 'B4'],
+                    ['A3', 'E4', 'C#5']
+                ];
+                let step = 0;
+                bgmLoop = new Tone.Loop((time) => {
+                    if (!bgmEnabled || !bgmSynth) return;
+                    const chord = chords[step % chords.length];
+                    const note = chord[step % chord.length];
+                    bgmSynth.triggerAttackRelease(note, '2n', time);
+                    step++;
+                }, '1.4s');
+
+                Tone.Transport.bpm.value = 68;
+                bgmLoop.start(0);
+                Tone.Transport.start();
+                bgmStarted = true;
+            } catch (e) {}
+        }
+
+        async function ensureBgmStarted() {
+            if (!bgmEnabled) return;
+            await initAudioContext();
+            startSoftBgm();
+        }
+
+        async function toggleBgm() {
+            bgmEnabled = !bgmEnabled;
+            const btn = document.getElementById('bgmToggleBtn');
+            btn.textContent = bgmEnabled ? '🎵 轻柔BGM：开' : '🎵 轻柔BGM：关';
+            if (bgmEnabled) {
+                await initAudioContext();
+                if (!bgmStarted) {
+                    startSoftBgm();
+                } else {
+                    try { Tone.Transport.start(); } catch (e) {}
+                }
+            } else {
+                try { Tone.Transport.pause(); } catch (e) {}
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊 音效开' : '🔇 音效关';
+        }
+
+        async function playSfx(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            await initAudioContext();
+            if (bgmEnabled && !bgmStarted) startSoftBgm();
+            try {
+                const now = Tone.now();
+                if (type === 'bag') {
+                    const synth = new Tone.MembraneSynth({ pitchDecay: 0.03, octaves: 2 }).toDestination();
+                    synth.volume.value = -11;
+                    synth.triggerAttackRelease('C3', '16n', now);
+                    synth.triggerAttackRelease('G3', '16n', now + 0.09);
+                } else if (type === 'gem') {
+                    const synth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'triangle' } }).toDestination();
+                    synth.volume.value = -11;
+                    synth.triggerAttackRelease(['E5', 'B5', 'E6'], '16n', now);
+                } else if (type === 'paper') {
+                    const noise = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.01, decay: 0.14, sustain: 0 } }).toDestination();
+                    noise.volume.value = -16;
+                    noise.triggerAttackRelease('16n', now);
+                } else if (type === 'chime') {
+                    const synth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'sine' } }).toDestination();
+                    synth.volume.value = -11;
+                    synth.triggerAttackRelease(['D4', 'F#4', 'A4', 'D5'], '8n', now);
+                } else if (type === 'dice') {
+                    const synth = new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 2 }).toDestination();
+                    synth.volume.value = -9;
+                    synth.triggerAttackRelease('G3', '32n', now);
+                    synth.triggerAttackRelease('B3', '32n', now + 0.08);
+                    synth.triggerAttackRelease('E4', '16n', now + 0.18);
+                }
+            } catch (e) {}
+        }
+
+        // 3. 初始收藏品数据库
+        const INITIAL_RELICS = [
+            {
+                id: 'starlight_sapphire',
+                name: '晨星蓝宝石',
+                category: '珍稀宝石',
+                valueGp: 450,
+                rarity: '稀有',
+                icon: '💎',
+                color: 'text-sky-300',
+                shortDesc: '切面中流转着银蓝星芒，微光下可照亮三十尺半径。',
+                lore: '开采于坠星山脉深处，曾被一位星界旅行者嵌在法杖顶端。宝石内部似乎封存着一缕黎明初现的星光，是银月城大收藏家们梦寐以求的净心之石。'
+            },
+            {
+                id: 'duergar_compass',
+                name: '灰矮人符文罗盘',
+                category: '古物奇珍',
+                valueGp: 320,
+                rarity: '精良',
+                icon: '🧭',
+                color: 'text-amber-300',
+                shortDesc: '黄铜指针永不指向磁北，而是微微颤动指向“隐秘之物”。',
+                lore: '由幽暗地域的灰矮人工匠锻造，罗盘边缘刻着古老的符文。当你靠近被封印的暗格、古卷或谎言时，刻度环会发出细微的嗡鸣。'
+            },
+            {
+                id: 'couatl_scale',
+                name: '羽蛇彩虹鳞片',
+                category: '生物圣物',
+                valueGp: 580,
+                rarity: '极珍稀',
+                icon: '🪶',
+                color: 'text-emerald-300',
+                shortDesc: '触感温润如玉，随视角变换呈现翡翠绿与鎏金虹彩。',
+                lore: '在丛林神庙遗迹中意外拾得的羽蛇蜕鳞。传说持有此鳞片者在交涉与洞察奇闻时更容易获得友善回应，也是鉴定远古守护结界的绝佳参照。'
+            },
+            {
+                id: 'mithral_chronometer',
+                name: '秘银星象怀表',
+                category: '精巧机关',
+                valueGp: 260,
+                rarity: '精良',
+                icon: '🕰️',
+                color: 'text-purple-300',
+                shortDesc: '表盖内侧镌刻着双月轨道，走时精准得仿佛能丈量魔网脉动。',
+                lore: '一位钟表匠耗费七年心血打造的秘银怀表。虽然重量只有精钢的三分之一，却坚韧如初，常被收藏家用来核对奇闻事件的时间线。'
+            }
+        ];
+
+        // 4. 藏宝图沿途站点数据（银月城并非地图最终点，之后仍有“镜湖古道 / 苍穹断崖”）
+        const ROUTE_STOPS = [
+            {
+                id: 'stop1',
+                name: '碎星古道',
+                status: '已收集',
+                relic: '晨星蓝宝石',
+                note: '在古道界碑旁的石匣中寻获，星辉璀璨。'
+            },
+            {
+                id: 'stop2',
+                name: '灰石裂谷',
+                status: '已收集',
+                relic: '灰矮人符文罗盘',
+                note: '于废弃矿车残骸中发掘，指针至今仍在轻颤。'
+            },
+            {
+                id: 'stop3',
+                name: '暮色翠林',
+                status: '刚刚穿越',
+                relic: '羽蛇彩虹鳞片 & 秘银怀表',
+                note: '穿过树冠洒满金斑的森林小径，树影尽头已见银月城灯火。'
+            },
+            {
+                id: 'stop4',
+                name: '银月城（中途重镇）',
+                status: '即将抵达',
+                relic: '城中奇珍与多族秘闻',
+                note: '此行即将停驻的繁华城邦，但地图虚线仍在向更远方的苍穹断崖延伸。'
+            }
+        ];
+
+        // 5. 银月城 7 个可自由探索地点数据
+        const TOWN_LOCATIONS = {
+            tavern: {
+                id: 'tavern',
+                name: '铜杯酒馆',
+                enName: 'The Copper Mug Tavern',
+                tag: '酒馆 · 传闻与豪饮',
+                icon: '🍺',
+                mapPos: { left: '19%', top: '34%' },
+                raceHighlight: '山丘矮人酒保 & 提夫林吟游诗人',
+                intro: '推开厚重的橡木门，烤麦饼、炖野牛肉与烈性蜂蜜酒的香气扑面而来。壁炉熊熊燃烧，铜制酒杯在吧台后反射着暖光。',
+                npcs: [
+                    {
+                        name: '布鲁诺·铁桶',
+                        race: '矮人',
+                        role: '铜杯酒馆老板',
+                        speech: '“欢迎来到银月城，收藏家！看你腰间那只鼓鼓囊囊的皮袋，准是个识货的行家。最近城东南的旧钟楼总在半夜敲响不合时令的钟声，连老酒鬼们听了都发毛！”'
+                    },
+                    {
+                        name: '薇拉·绯角',
+                        race: '提夫林',
+                        role: '流浪吟游诗人 & 情报贩子',
+                        speech: '“我那对卷曲的角可比任何招牌都显眼，对吧？听我说，奥术古董铺的店主最近正花高价打听一种能感应‘隐秘之物’的罗盘……你的灰矮人罗盘可别轻易露白。”'
+                    }
+                ],
+                check: {
+                    skill: '魅力检定',
+                    statKey: 'cha',
+                    dc: 11,
+                    label: '请酒套话与察言观色',
+                    successText: '你用一枚金币请布鲁诺和薇拉喝了一轮麦酒，顺便亮出秘银怀表聊起时间趣事。薇拉压低声音透露：旧钟楼地下似乎藏着一座前任城主留下的“星光密室”，机关规律与“日、星、月”有关！',
+                    failText: '矮人老板灌下一大口烈酒拍着胸脯大笑，虽然没掏出压箱底的秘密，但也提醒你今晚城中宵禁前最好找个安全的地方落脚。',
+                    rewardGp: 25
+                },
+                discovery: {
+                    id: 'clue_belltower_rumor',
+                    name: '钟楼夜钟传闻',
+                    icon: '🔔',
+                    desc: '铜杯酒馆众人议论的奇闻：旧钟楼在无风之夜也会自鸣，似乎与地下密室机关有关。'
+                }
+            },
+            inn: {
+                id: 'inn',
+                name: '静谧旅馆',
+                enName: 'Tranquil Rest Inn',
+                tag: '旅馆 · 歇脚与精灵守夜人',
+                icon: '🛌',
+                mapPos: { left: '72%', top: '26%' },
+                raceHighlight: '林精灵店主 & 半身人客房管事',
+                intro: '静谧旅馆建在繁茂的银叶树旁，藤蔓与灯笼垂挂在木廊下。空气中弥漫着薰衣草与松木清香，是长途跋涉者最安心的港湾。',
+                npcs: [
+                    {
+                        name: '希尔维娅·林风',
+                        race: '精灵',
+                        role: '旅馆主人',
+                        speech: '“刚从暮色翠林走出来吧？森林的树灵告诉我，你身上带着羽蛇鳞片的气息。在银月城这里，只要尊重自然与客人，你随时可以泡一壶宁神花茶，恢复体力。”'
+                    },
+                    {
+                        name: '米洛·轻足',
+                        race: '半身人',
+                        role: '大堂管事',
+                        speech: '“嘿，收藏家！二楼 3 号房昨天住进了一位神色匆匆的侏儒学者，走的时候匆忙得很，好像把半张残破的星图夹在了床垫缝里！”'
+                    }
+                ],
+                check: {
+                    skill: '感知检定',
+                    statKey: 'wis',
+                    dc: 10,
+                    label: '宁神茶歇与敏锐搜寻',
+                    successText: '喝下希尔维娅调配的草药茶后你精神百倍（恢复 6 HP），并在米洛指点的角落里发现了一枚被遗落的【翡翠心形坠饰】！',
+                    failText: '你在柔软的沙发上小憩片刻，虽然没找到额外物品，但旅馆安静的氛围让你彻底卸下了赶路的疲惫。',
+                    healHp: 6,
+                    rewardRelic: {
+                        id: 'jade_locket',
+                        name: '翡翠心形坠饰',
+                        category: '珍贵首饰',
+                        valueGp: 210,
+                        rarity: '精良',
+                        icon: '💚',
+                        color: 'text-emerald-300',
+                        shortDesc: '雕琢着精巧藤蔓的翡翠挂坠，内侧刻着一行细小的精灵语。',
+                        lore: '在静谧旅馆角落寻得的精致首饰，翠绿色的玉质在阳光下温润通透，极具收藏价值。'
+                    }
+                },
+                discovery: {
+                    id: 'clue_star_fragment',
+                    name: '半张残破星图线索',
+                    icon: '✨',
+                    desc: '半身人米洛提到的星图残片线索，上面标注着喷泉广场地砖与旧钟楼影子的方位关联。'
+                }
+            },
+            curiosities: {
+                id: 'curiosities',
+                name: '奥术古董铺',
+                enName: 'Arcane Curiosities',
+                tag: '奇珍店 · 鉴宝与龙裔店主',
+                icon: '🔮',
+                mapPos: { left: '22%', top: '72%' },
+                raceHighlight: '青铜龙裔鉴宝师 & 岩侏儒学徒',
+                intro: '橱窗里陈列着发光的水晶球、卷轴筒、奇异矿石与古老罗盘。空气中跳动着细小的奥术火花，每一件摆设都写满了故事。',
+                npcs: [
+                    {
+                        name: '沃拉克·鳞耀',
+                        race: '龙裔',
+                        role: '首席古董鉴赏家',
+                        speech: '“哦——！那道蓝宝石的切面折射……天哪，那是‘晨星蓝宝石’！我是龙裔沃拉克，在银月城没有人比我更懂奇珍的价值。来，让我用奥术之眼替你的藏品估估价！”'
+                    },
+                    {
+                        name: '皮普·火花',
+                        race: '侏儒',
+                        role: '机械与古物学徒',
+                        speech: '“哇！那是灰矮人符文罗盘吗？我一直在研究钟楼里的齿轮钟摆结构，如果能观察一下罗盘的符文反应，说不定能推算出钟楼密室的机关规律！”'
+                    }
+                ],
+                check: {
+                    skill: '智力检定',
+                    statKey: 'int',
+                    dc: 12,
+                    label: '奥术鉴宝与符文共鸣推演',
+                    successText: '你与龙裔沃拉克交流鉴宝心得，并让灰矮人罗盘靠近古董铺的奥术水晶。罗盘指针剧烈震动，揭示出钟楼机关的密码逻辑：需按“日、星、月”顺序拨动钟摆！',
+                    failText: '沃拉克赞叹了你藏品的成色，但复杂的符文共鸣一闪即逝，你需要再集中精神推演一次。',
+                    rewardGp: 40
+                },
+                discovery: {
+                    id: 'clue_clockwork_order',
+                    name: '钟摆符文序列',
+                    icon: '⚙️',
+                    desc: '通过古董铺奥术水晶共鸣推演出的线索：旧钟楼秘室的星象机关需按“日 ➔ 星 ➔ 月”顺序对齐。'
+                }
+            },
+            plaza: {
+                id: 'plaza',
+                name: '镇中心喷泉广场',
+                enName: 'Sunwell Plaza',
+                tag: '广场 · 多族市集与公告栏',
+                icon: '⛲',
+                mapPos: { left: '48%', top: '50%' },
+                raceHighlight: '高等精灵学者、人类商贩与各族旅人',
+                intro: '银月城的心脏地带！一座雕刻着四季神祇的清泉喷泉在中央哗哗流淌，四周是售卖香料、草药、皮甲与手工工艺品的多族摊位，木制公告栏上贴满了委托与奇闻。',
+                npcs: [
+                    {
+                        name: '艾拉瑞娅·月歌',
+                        race: '精灵',
+                        role: '游历历史学者',
+                        speech: '“银月城最迷人之处，莫过于高傲的精灵、豪爽的矮人、机灵的半身人与热情的人类在此和谐共处。喷泉石座底部的浮雕其实是一幅微缩的城中星盘。”'
+                    },
+                    {
+                        name: '加雷斯·谷穗',
+                        race: '人类',
+                        role: '银月城集市理事',
+                        speech: '“欢迎来到银月城！无论你想补给行装、打听城中趣事，还是去旧钟楼探险，这座城邦都张开双臂欢迎真正的收藏家。”'
+                    }
+                ],
+                check: {
+                    skill: '感知检定',
+                    statKey: 'wis',
+                    dc: 10,
+                    label: '细察喷泉浮雕与市集见闻',
+                    successText: '你在喷泉底座的浮雕缝隙中发现了一枚镶嵌着小块【月长石】的古老城徽，同时听闻市民说旧钟楼的铁门并未上死锁，只是卡住了。',
+                    failText: '广场上的欢声笑语十分热闹，你享受着多族市集的烟火气，记下了几位摊主的友善面孔。',
+                    rewardRelic: {
+                        id: 'moonstone_medallion',
+                        name: '日晷月长石徽章',
+                        category: '城史信物',
+                        valueGp: 240,
+                        rarity: '精良',
+                        icon: '🌙',
+                        color: 'text-sky-200',
+                        shortDesc: '散发着柔和乳白光晕的月长石徽章，镌刻着银月城建城徽记。',
+                        lore: '在喷泉广场浮雕暗槽中寻得的古徽章，见证了银月城各族先民共同建立家园的历史。'
+                    }
+                },
+                discovery: {
+                    id: 'clue_fountain_dial',
+                    name: '喷泉星盘铭文',
+                    icon: '🌊',
+                    desc: '精灵学者指出的喷泉石刻：光影交汇之处，藏着银月城先民留下的“日、星、月”星象隐喻。'
+                }
+            },
+            belltower: {
+                id: 'belltower',
+                name: '钟楼旧址',
+                enName: 'Old Belltower',
+                tag: '谜团 · 古钟与星象密室',
+                icon: '🕰️',
+                mapPos: { left: '74%', top: '70%' },
+                raceHighlight: '远古遗迹 · 齿轮与星象机关',
+                intro: '矗立在银月城东南角的古老石砌钟楼，藤蔓缠绕着斑驳的塔身。塔内悬挂着一口巨大的青铜古钟，下方地板有一道刻着“日、星、月”三枚符文的星象石盘。',
+                npcs: [
+                    {
+                        name: '古钟回响 · 守望者残灵',
+                        race: '远古奥术残影',
+                        role: '钟楼守护机制',
+                        speech: '“……唯有通晓星象次序的旅人，方能唤醒沉睡在钟座之下的收藏家密匣……顺序即为晨光、夜星与银月……”'
+                    }
+                ],
+                check: {
+                    skill: '智力检定',
+                    statKey: 'int',
+                    dc: 11,
+                    label: '拨动星象石盘（日 ➔ 星 ➔ 月）',
+                    successText: '随着“日 ➔ 星 ➔ 月”的顺序被精准拨动，钟楼石盘发出低沉而悦耳的共鸣，暗格缓缓升起，里面存放着一件极为罕见的【星界银铃】与一袋金币！',
+                    failText: '青铜古钟发出一声沉闷的嗡鸣，石盘微微震动但尚未完全对齐。结合古董铺与喷泉广场的线索，按“日 ➔ 星 ➔ 月”再试一次吧！',
+                    rewardGp: 60,
+                    rewardRelic: {
+                        id: 'astral_silver_bell',
+                        name: '星界共鸣银铃',
+                        category: '城楼秘宝',
+                        valueGp: 650,
+                        rarity: '极珍稀',
+                        icon: '🔔',
+                        color: 'text-amber-300',
+                        shortDesc: '轻晃便能发出清越如风铃的秘银古铃，是银月城最神秘的宝藏。',
+                        lore: '藏于旧钟楼星象暗格中的古老秘宝，铃身镌刻着星辰轨迹，为你的收藏家编年史添上了浓墨重彩的一笔。'
+                    }
+                },
+                discovery: {
+                    id: 'clue_belltower_vault',
+                    name: '钟楼星象暗格秘宝',
+                    icon: '🏆',
+                    desc: '你成功解开了旧钟楼的星象石盘机关，找出了隐藏在银月城深处的古物秘宝！'
+                }
+            },
+            bazaar: {
+                id: 'bazaar',
+                name: '星辉集市',
+                enName: 'Starlight Bazaar',
+                tag: '市集 · 远方商队与奇异标本',
+                icon: '🏮',
+                mapPos: { left: '46%', top: '24%' },
+                raceHighlight: '各族商旅 · 远方奇物线索',
+                intro: '挂满彩灯与丝绸遮阳篷的露天集市，来自银月城之外商队的货箱堆叠如山，空气中混杂着肉桂、琥珀树脂与异域金属的味道。',
+                npcs: [
+                    {
+                        name: '卡里姆·沙风',
+                        race: '人类',
+                        role: '远行商队领队',
+                        speech: '“银月城只是个热闹的停靠点！再往北走穿过镜湖古道，直到苍穹断崖，那里的遗迹才真正考验寻珍者的胆识。”'
+                    }
+                ],
+                check: {
+                    skill: '魅力检定',
+                    statKey: 'cha',
+                    dc: 10,
+                    label: '与商队领队交流远方见闻',
+                    successText: '你与卡里姆畅谈沿途藏品，获赠了一枚少见的【琥珀封虫坠】并记下了通往城外远方古道的向导提示！',
+                    failText: '集市人声鼎沸，你在摊位间流连忘返，对银月城外的广袤世界又多了一分向往。',
+                    rewardRelic: {
+                        id: 'amber_relic',
+                        name: '古松树脂琥珀',
+                        category: '自然奇珍',
+                        valueGp: 290,
+                        rarity: '精良',
+                        icon: '🧡',
+                        color: 'text-amber-300',
+                        shortDesc: '澄澈金黄的远古琥珀，内部封存着一片发光的银叶脉络。',
+                        lore: '远行商队带来的奇珍之一，色泽温暖如初升朝阳。'
+                    }
+                },
+                discovery: {
+                    id: 'clue_beyond_silvermoon',
+                    name: '镜湖古道与苍穹断崖路线',
+                    icon: '🧭',
+                    desc: '商队领队提供的线索：银月城并非终点，北出城门可沿镜湖古道继续向更远方的苍穹断崖进发。'
+                }
+            },
+            archive: {
+                id: 'archive',
+                name: '月影档案馆',
+                enName: 'Moonshadow Archive',
+                tag: '典籍 · 古卷拓片与秘闻',
+                icon: '📜',
+                mapPos: { left: '54%', top: '76%' },
+                raceHighlight: '博学守护者 · 失落手稿',
+                intro: '高耸的书架直抵穹顶，羊皮卷轴与古籍按年代与星象分类陈列，安静得只能听见翻页的沙沙声。',
+                npcs: [
+                    {
+                        name: '埃尔温·静墨',
+                        race: '侏儒',
+                        role: '首席典籍保管员',
+                        speech: '“每一件奇珍背后都藏着被遗忘的历史。如果你在寻找古物出处，这里的历代收藏家名录或许能帮上忙。”'
+                    }
+                ],
+                check: {
+                    skill: '智力检定',
+                    statKey: 'int',
+                    dc: 11,
+                    label: '查阅历代收藏家手稿',
+                    successText: '你在尘封的卷宗中找到了记载星界银铃与古道秘闻的拓片，并获得 35 金币的古卷抄录酬金！',
+                    failText: '书架浩如烟海，你翻阅了几本游记，虽然没立刻找到稀有拓片，却理清了不少城邦轶事。',
+                    rewardGp: 35
+                },
+                discovery: {
+                    id: 'clue_archive_scroll',
+                    name: '收藏家古卷拓片',
+                    icon: '📖',
+                    desc: '月影档案馆中的古卷拓片，记录了历代收藏家穿越森林与城邦的见闻。'
+                }
+            }
+        };
+
+        // 6. 游戏状态管理
+        let game = {};
+        let modalSelectedRaceId = 'high_elf';
+
+        const BASE_STATS = {
+            str: 11,
+            dex: 14,
+            con: 13,
+            int: 16,
+            wis: 15,
+            cha: 14
+        };
+
+        function createInitialState() {
+            return {
+                phase: 'opening', // 'opening' | 'pack' | 'map' | 'forest_to_town' | 'town_map' | 'location'
+                raceId: null,
+                currentLocationId: null,
+                hp: 28,
+                maxHp: 28,
+                gold: 185,
+                relics: JSON.parse(JSON.stringify(INITIAL_RELICS)),
+                selectedRelicId: 'starlight_sapphire',
+                discoveredClues: [],
+                completedLocationChecks: {},
+                visitedLocations: [],
+                logs: [
+                    '你在古道与林间行走了数月，行囊里已收罗了数件价值不菲的珍宝。',
+                    '你的收藏家直觉告诉你，下一站——银月城，正酝酿着新的奇闻与宝藏。'
+                ]
+            };
+        }
+
+        function getCurrentStats() {
+            const stats = { ...BASE_STATS };
+            if (game.raceId) {
+                const race = RACES.find(r => r.id === game.raceId);
+                if (race && race.statBonus) {
+                    for (const [k, v] of Object.entries(race.statBonus)) {
+                        stats[k] = (stats[k] || 10) + v;
+                    }
+                }
+            }
+            return stats;
+        }
+
+        function getMod(score) {
+            return Math.floor((score - 10) / 2);
+        }
+
+        function formatMod(mod) {
+            return mod >= 0 ? `+${mod}` : `${mod}`;
+        }
+
+        function getAc() {
+            let ac = 14;
+            if (game.raceId) {
+                const race = RACES.find(r => r.id === game.raceId);
+                if (race) ac += (race.acBonus || 0);
+            }
+            return ac;
+        }
+
+        function addJournal(text) {
+            game.logs.unshift(text);
+            renderSidebar();
+        }
+
+        function getTotalCollectionValue() {
+            const relicsSum = game.relics.reduce((acc, r) => acc + r.valueGp, 0);
+            return relicsSum + game.gold;
+        }
+
+        // 7. 侧边栏渲染
+        function renderSidebar() {
+            document.getElementById('topGold').textContent = game.gold;
+            document.getElementById('topHp').textContent = `${game.hp}/${game.maxHp}`;
+            document.getElementById('topBagCount').textContent = game.relics.length;
+
+            const raceObj = game.raceId ? RACES.find(r => r.id === game.raceId) : null;
+            document.getElementById('cardTitle').textContent = '收藏家';
+            document.getElementById('cardSubtitle').textContent = `${raceObj ? raceObj.name : '待定种族'} · 奇珍寻猎者 · 旅途行记`;
+            document.getElementById('cardAc').textContent = `AC ${getAc()}`;
+
+            const stats = getCurrentStats();
+            const statLabels = [
+                { key: 'str', label: '力量' },
+                { key: 'dex', label: '敏捷' },
+                { key: 'con', label: '体质' },
+                { key: 'int', label: '智力' },
+                { key: 'wis', label: '感知' },
+                { key: 'cha', label: '魅力' }
+            ];
+            document.getElementById('statsGrid').innerHTML = statLabels.map(s => {
+                const val = stats[s.key];
+                const mod = getMod(val);
+                return `
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-lg p-1.5">
+                    <div class="text-[10px] text-slate-400">${s.label}</div>
+                    <div class="font-cinzel font-bold text-xs sm:text-sm text-amber-200">${val}</div>
+                    <div class="text-[10px] text-emerald-400">${formatMod(mod)}</div>
+                </div>`;
+            }).join('');
+
+            const subtitleMap = {
+                opening: '第一章 · 收藏家的身份与行囊指引',
+                pack: '第二章 · 随身行囊：贵重藏品鉴赏',
+                map: '第三章 · 羊皮纸藏宝图与旅途回顾',
+                forest_to_town: '第四章 · 走出暮色翠林，抵达多族银月城',
+                town_map: '第五章 · 银月城地图：自由选择探索地点',
+                location: `第五章 · 探索【${game.currentLocationId ? TOWN_LOCATIONS[game.currentLocationId].name : ''}】`
+            };
+            document.getElementById('phaseSubtitle').textContent = subtitleMap[game.phase] || '收藏家编年史';
+
+            const listEl = document.getElementById('sidebarRelicsList');
+            listEl.innerHTML = game.relics.map(item => `
+                <div onclick="openPackAndSelect('${item.id}')" class="cursor-pointer bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-400/60 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 transition">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span>${item.icon}</span>
+                        <span class="text-xs font-semibold text-slate-200 truncate">${item.name}</span>
+                    </div>
+                    <span class="font-mono-code text-[11px] text-amber-300 flex-shrink-0">${item.valueGp} gp</span>
+                </div>
+            `).join('');
+
+            const logEl = document.getElementById('journalLog');
+            logEl.innerHTML = game.logs.map(entry => `
+                <li class="border-l-2 border-amber-500/50 pl-2 py-0.5 leading-relaxed">${entry}</li>
+            `).join('');
+        }
+
+        // 8. 自由试投 D20
+        function rollFreeD20() {
+            playSfx('dice');
+            const badge = document.getElementById('d20Badge');
+            badge.classList.remove('dice-spin');
+            void badge.offsetWidth;
+            badge.classList.add('dice-spin');
+
+            let count = 0;
+            const interval = setInterval(() => {
+                badge.textContent = Math.floor(Math.random() * 20) + 1;
+                count++;
+                if (count >= 8) {
+                    clearInterval(interval);
+                    const finalNum = Math.floor(Math.random() * 20) + 1;
+                    badge.textContent = finalNum;
+                    document.getElementById('d20StatusTitle').textContent = `自由投掷结果：D20 = ${finalNum}`;
+                    document.getElementById('d20StatusDesc').textContent =
+                        finalNum === 20 ? '自然 20！收藏家的幸运星正在闪耀！' :
+                        finalNum === 1 ? '自然 1！就连幸运女神也眨了眨眼。' :
+                        '清脆的骰声在空气中回荡，静待下一次关键检定。';
+                }
+            }, 50);
+        }
+
+        // 9. 各个核心场景渲染器
+
+        function renderOpeningStage(container) {
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-3">
+                        <div>
+                            <span class="text-xs font-mono-code text-emerald-400 uppercase tracking-wider">PROLOGUE · 收藏家序章</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">
+                                走遍奇幻疆域的收藏爱好者
+                            </h2>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-amber-950/70 border border-amber-500/50 text-amber-200">
+                            总身家估值：约 ${getTotalCollectionValue()} gp
+                        </span>
+                    </div>
+
+                    <div class="w-full h-40 sm:h-48 rounded-xl overflow-hidden border border-amber-500/35 bg-slate-950 relative flex items-center justify-center">
+                        <svg viewBox="0 0 700 200" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0f172a"/>
+                                    <stop offset="65%" stop-color="#132a24"/>
+                                    <stop offset="100%" stop-color="#090d12"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="700" height="200" fill="url(#skyGrad)"/>
+                            <polygon points="0,150 140,75 280,145 430,65 590,140 700,85 700,200 0,200" fill="#111d24" opacity="0.85"/>
+                            <circle cx="110" cy="42" r="2" fill="#f5d78e"/>
+                            <circle cx="240" cy="28" r="1.5" fill="#bae6fd"/>
+                            <circle cx="520" cy="36" r="2.5" fill="#f5d78e"/>
+                            <circle cx="620" cy="54" r="1.5" fill="#a7f3d0"/>
+                            <g transform="translate(350, 122)">
+                                <circle cx="0" cy="-26" r="9" fill="#f5d78e"/>
+                                <path d="M-12,-14 L12,-14 L16,24 L-16,24 Z" fill="#1e293b" stroke="#c9a24b" stroke-width="1.5"/>
+                                <rect x="-24" y="-12" width="12" height="24" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+                                <line x1="20" y1="-22" x2="20" y2="35" stroke="#d4af5a" stroke-width="2.5"/>
+                                <polygon points="20,-30 25,-22 20,-15 15,-22" fill="#38bdf8"/>
+                            </g>
+                            <text x="350" y="182" text-anchor="middle" fill="#e2e8f0" font-size="13" letter-spacing="2">
+                                奇幻古道 · 寻觅遗落奇珍与秘闻的收藏家
+                            </text>
+                        </svg>
+                    </div>
+
+                    <div class="parchment-card rounded-xl p-4 sm:p-5 space-y-3 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            在这个剑与魔法交织的奇幻世界里，你并非追逐王座的征伐者，也不是冷酷的雇佣兵——你是一名热衷于收集世间奇珍的<strong>收藏爱好者</strong>。
+                        </p>
+                        <p>
+                            从幽暗深邃的古矿坑到精灵低语的密林，你总喜欢把闪耀着星辉的宝石、刻满远古符文的罗盘以及蕴含奇异故事的物件收入囊中。在你的眼里，每一件藏品都是一段被凝固的传奇。
+                        </p>
+                        <p class="font-bold text-amber-950">
+                            此刻，你刚结束一段林间跋涉，风尘仆仆地停下脚步。不妨先<strong>打开你的收藏行囊</strong>，看看随身携带的宝贝吧！
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-amber-500/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-xs sm:text-sm text-amber-200 flex items-center gap-2">
+                        <span class="text-lg">👇</span>
+                        <span><strong>视觉引导：</strong>点击右侧发光的<strong>【打开背包】</strong>按钮，检视你的贵重藏品。</span>
+                    </div>
+                    <button onclick="openPackScene()" class="btn-gold guide-beacon px-6 py-3 rounded-xl text-sm sm:text-base font-bold flex items-center gap-2 shadow-lg">
+                        <span>🎒</span>
+                        <span>打开背包（检视藏品）</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderPackStage(container) {
+            const selected = game.relics.find(r => r.id === game.selectedRelicId) || game.relics[0];
+            if (selected) game.selectedRelicId = selected.id;
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-3">
+                        <div>
+                            <span class="text-xs font-mono-code text-amber-400 uppercase tracking-wider">COLLECTOR'S PACK · 随身收藏行囊</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">
+                                皮革行囊中的贵重藏品
+                            </h2>
+                        </div>
+                        <div class="text-xs bg-amber-950/70 border border-amber-500/40 rounded-lg px-3 py-1.5 text-amber-200">
+                            藏品总数：<strong>${game.relics.length}</strong> 件 ｜ 随身金币：<strong>${game.gold} gp</strong>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        你解开双层牛皮行囊的黄铜扣环，内衬铺着深墨绿丝绒。几件价格不菲的宝石与奇物整齐躺在凹槽中，散发出迷人的微光。点击任意藏品可查看估价与背景故事：
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-6 grid grid-cols-2 gap-2.5">
+                            ${game.relics.map(item => {
+                                const active = item.id === game.selectedRelicId;
+                                return `
+                                <button onclick="selectRelic('${item.id}')" class="p-3 rounded-xl border text-left transition-all flex flex-col justify-between ${
+                                    active
+                                    ? 'bg-amber-950/75 border-amber-400 shadow-lg scale-[1.01]'
+                                    : 'bg-slate-900/85 border-slate-700 hover:border-amber-500/60'
+                                }">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-2xl">${item.icon}</span>
+                                        <span class="font-mono-code text-xs font-bold text-amber-300">${item.valueGp} gp</span>
+                                    </div>
+                                    <div class="text-xs sm:text-sm font-bold ${item.color}">${item.name}</div>
+                                    <div class="text-[10px] text-slate-400 mt-0.5">${item.category}</div>
+                                </button>`;
+                            }).join('')}
+                        </div>
+
+                        <div class="md:col-span-6 parchment-card rounded-xl p-4 flex flex-col justify-between">
+                            ${selected ? `
+                            <div>
+                                <div class="flex items-center justify-between border-b border-amber-900/25 pb-2 mb-2.5">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">${selected.icon}</span>
+                                        <div>
+                                            <h3 class="text-base sm:text-lg font-black text-stone-900">${selected.name}</h3>
+                                            <span class="text-[11px] font-semibold text-amber-900">${selected.rarity} · ${selected.category}</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded bg-amber-900 text-amber-100 font-mono-code text-xs font-bold">
+                                        估价 ${selected.valueGp} gp
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-bold text-stone-900 mb-2">
+                                    ✦ ${selected.shortDesc}
+                                </p>
+                                <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">
+                                    ${selected.lore}
+                                </p>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-amber-900/20 text-[11px] text-amber-950 italic">
+                                收藏家批注：妥善保管，切勿在不明底细的交易中轻易出手。
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-amber-500/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-xs sm:text-sm text-amber-200 flex items-center gap-2">
+                        <span class="text-lg">🗺️</span>
+                        <span><strong>下一步引导：</strong>行囊暗袋里还折迭着一张泛黄的<strong>藏宝图</strong>，点击打开看看路线吧！</span>
+                    </div>
+                    <button onclick="openTreasureMapScene()" class="btn-gold guide-beacon px-6 py-3 rounded-xl text-sm sm:text-base font-bold flex items-center gap-2">
+                        <span>🗺️</span>
+                        <span>打开藏宝图</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function openPackScene() {
+            playSfx('bag');
+            game.phase = 'pack';
+            addJournal('你打开了随身皮质收藏行囊，清点了其中的贵重宝石与奇物。');
+            renderStage();
+        }
+
+        function openPackAndSelect(relicId) {
+            game.selectedRelicId = relicId;
+            openPackScene();
+        }
+
+        function selectRelic(relicId) {
+            playSfx('gem');
+            game.selectedRelicId = relicId;
+            renderStage();
+        }
+
+        // 藏宝图：银月城并非整个地图上的最终点，虚线继续延伸向更远方
+        function renderTreasureMapStage(container) {
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-3">
+                        <div>
+                            <span class="text-xs font-mono-code text-amber-400 uppercase tracking-wider">TREASURE & ROUTE MAP · 寻珍路线图</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">
+                                羊皮纸藏宝图：银月城与更远方的征途
+                            </h2>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/50 text-emerald-300 font-bold">
+                            下一站：银月城（非整张地图终点）
+                        </span>
+                    </div>
+
+                    <div class="parchment-card rounded-xl p-3 sm:p-4 relative overflow-hidden">
+                        <svg viewBox="0 0 700 215" class="w-full h-44 sm:h-52">
+                            <rect x="8" y="8" width="684" height="199" rx="10" fill="none" stroke="#8a662b" stroke-width="1.5" stroke-dasharray="6 4"/>
+                            <circle cx="635" cy="44" r="22" fill="none" stroke="#8a662b" stroke-width="1.2"/>
+                            <text x="635" y="48" text-anchor="middle" fill="#6b4c1c" font-size="11" font-weight="bold">N · 北</text>
+
+                            <!-- 延伸路线：从碎星古道经灰石裂谷、暮色翠林、银月城，继续通向更远方的苍穹断崖 -->
+                            <path d="M 75,148 Q 165,75 245,132 T 395,118 T 515,126 T 640,95" fill="none" stroke="#9a3412" stroke-width="3" stroke-dasharray="8 6"/>
+
+                            <g transform="translate(75,148)">
+                                <circle r="9" fill="#15803d" stroke="#24180f" stroke-width="2"/>
+                                <text y="23" text-anchor="middle" fill="#24180f" font-size="10.5" font-weight="bold">碎星古道</text>
+                                <text y="-15" text-anchor="middle" fill="#14532d" font-size="9.5">✔ 已获蓝宝石</text>
+                            </g>
+
+                            <g transform="translate(245,132)">
+                                <circle r="9" fill="#15803d" stroke="#24180f" stroke-width="2"/>
+                                <text y="23" text-anchor="middle" fill="#24180f" font-size="10.5" font-weight="bold">灰石裂谷</text>
+                                <text y="-15" text-anchor="middle" fill="#14532d" font-size="9.5">✔ 已获罗盘</text>
+                            </g>
+
+                            <g transform="translate(395,118)">
+                                <circle r="9" fill="#0284c7" stroke="#24180f" stroke-width="2"/>
+                                <text y="23" text-anchor="middle" fill="#24180f" font-size="10.5" font-weight="bold">暮色翠林</text>
+                                <text y="-15" text-anchor="middle" fill="#0c4a6e" font-size="9.5">✦ 刚刚穿过</text>
+                            </g>
+
+                            <!-- 银月城（下一站，但不是地图尽头） -->
+                            <g transform="translate(515,126)">
+                                <circle r="12" fill="#d97706" stroke="#24180f" stroke-width="2"/>
+                                <circle r="17" fill="none" stroke="#b45309" stroke-width="1.3" stroke-dasharray="3 3"/>
+                                <text y="26" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="bold">银月城</text>
+                                <text y="-21" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">★ 即将抵达</text>
+                            </g>
+
+                            <!-- 地图更深处延伸点：苍穹断崖 -->
+                            <g transform="translate(640,95)">
+                                <circle r="8" fill="#64748b" stroke="#24180f" stroke-width="1.5"/>
+                                <text y="21" text-anchor="middle" fill="#44403c" font-size="9.5" font-weight="bold">苍穹断崖</text>
+                                <text y="-13" text-anchor="middle" fill="#57534e" font-size="9">更远秘境 ➔</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-amber-500/35 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <p>
+                            <strong class="text-amber-300">【旅途旁白】</strong>
+                            你展开这张绘有朱砂路线与古篆标注的羊皮纸藏宝图。沿着图上的虚线一路走来，你已经按计划在碎星古道、灰石裂谷与暮色翠林边缘收集了不少令人眼红的珍宝。
+                        </p>
+                        <p>
+                            地图上最醒目的标记指向了即将抵达的<strong>银月城</strong>——但你一眼便看出，银月城并非整张地图的尽头，虚线在它之后依然向更远方的秘境延伸。眼下，林间炊烟与市集声响就在百步之外！
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        ${ROUTE_STOPS.map(stop => `
+                            <div class="bg-slate-950/80 border border-slate-700/80 rounded-lg p-2.5 text-xs">
+                                <div class="font-bold text-amber-200">${stop.name}</div>
+                                <div class="text-[11px] text-emerald-400 mt-0.5">${stop.status}</div>
+                                <div class="text-[11px] text-slate-400 mt-1 leading-snug">${stop.relic}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-amber-500/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-xs sm:text-sm text-emerald-200 flex items-center gap-2">
+                        <span class="text-lg">🍃</span>
+                        <span><strong>下一步引导：</strong>目的地就在眼前，点击<strong>【放下藏宝图】</strong>，迈出森林那一步！</span>
+                    </div>
+                    <button onclick="putDownMapAndStepOutOfForest()" class="btn-emerald guide-beacon px-6 py-3 rounded-xl text-sm sm:text-base font-bold flex items-center gap-2">
+                        <span>📜</span>
+                        <span>放下藏宝图（迈出森林）</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function openTreasureMapScene() {
+            playSfx('paper');
+            game.phase = 'map';
+            addJournal('你展开了羊皮纸藏宝图，确认沿途收获并锁定了即将抵达的【银月城】。');
+            renderStage();
+        }
+
+        // 放下藏宝图并迈出森林那一步 -> 弹出种族介绍与自选窗口
+        function putDownMapAndStepOutOfForest() {
+            playSfx('chime');
+            addJournal('你放下了藏宝图，迈出暮色翠林最后一道树影，准备为收藏家选定种族并踏入银月城。');
+            openRaceSelectionModal();
+        }
+
+        function openRaceSelectionModal() {
+            modalSelectedRaceId = game.raceId || 'high_elf';
+            renderRaceModalContent();
+            const modal = document.getElementById('raceModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRaceModal() {
+            const modal = document.getElementById('raceModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderRaceModalContent() {
+            const grid = document.getElementById('raceCardsGrid');
+            grid.innerHTML = RACES.map(r => {
+                const isSelected = r.id === modalSelectedRaceId;
+                const displayIcon = r.iconEmoji || r.icon;
+                return `
+                <button type="button" onclick="selectModalRace('${r.id}')" class="p-3 rounded-xl border text-left transition-all flex flex-col justify-between ${
+                    isSelected
+                    ? 'bg-amber-950/80 border-amber-400 shadow-lg'
+                    : 'bg-slate-900/85 border-slate-700 hover:border-amber-500/60'
+                }">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-xl">${displayIcon}</span>
+                        <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-slate-950 text-emerald-300 border border-emerald-700/50">${r.bonusText}</span>
+                    </div>
+                    <div class="text-sm font-bold text-amber-200">${r.name}</div>
+                    <p class="text-[11px] text-slate-300 mt-1 line-clamp-2 leading-snug">${r.summary}</p>
+                </button>`;
+            }).join('');
+
+            const chosen = RACES.find(r => r.id === modalSelectedRaceId) || RACES[0];
+            const chosenIcon = chosen.iconEmoji || chosen.icon;
+            document.getElementById('selectedRacePreview').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <div class="font-black text-stone-900 text-sm sm:text-base">${chosenIcon} ${chosen.name}</div>
+                    <span class="text-xs font-bold text-amber-950 bg-amber-900/15 px-2.5 py-0.5 rounded">${chosen.bonusText}${chosen.hpBonus ? ` · 最大生命 +${chosen.hpBonus}` : ''}${chosen.acBonus ? ` · 防护 +${chosen.acBonus}` : ''}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">${chosen.detail}</p>
+            `;
+        }
+
+        function selectModalRace(raceId) {
+            playSfx('gem');
+            modalSelectedRaceId = raceId;
+            renderRaceModalContent();
+        }
+
+        function confirmRaceAndEnterSilvermoon() {
+            const prevRace = game.raceId ? RACES.find(r => r.id === game.raceId) : null;
+            const prevHpBonus = prevRace ? (prevRace.hpBonus || 0) : 0;
+
+            const chosen = RACES.find(r => r.id === modalSelectedRaceId) || RACES[0];
+            game.raceId = chosen.id;
+            game.maxHp = 28 + (chosen.hpBonus || 0);
+            game.hp = Math.min(game.maxHp, Math.max(1, game.hp - prevHpBonus + (chosen.hpBonus || 0)));
+
+            closeRaceModal();
+            playSfx('chime');
+            game.phase = 'forest_to_town';
+            addJournal(`你选定了【${chosen.name}】身份，走出暮色翠林，抵达多族聚居的【银月城】。`);
+            renderSidebar();
+            renderStage();
+        }
+
+        // 走出森林 -> 银月城各族居民风貌介绍
+        function renderForestToTownStage(container) {
+            const raceObj = RACES.find(r => r.id === game.raceId) || RACES[0];
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/30 pb-3">
+                        <div>
+                            <span class="text-xs font-mono-code text-emerald-400 uppercase tracking-wider">ARRIVAL · 暮色翠林与银月城</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">
+                                走出盎然翠林，步入多族交融的银月城
+                            </h2>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-amber-950/80 border border-amber-400/50 text-amber-200">
+                            收藏家种族：${raceObj.name}
+                        </span>
+                    </div>
+
+                    <div class="w-full h-48 sm:h-56 rounded-xl overflow-hidden border border-emerald-500/40 relative">
+                        <svg viewBox="0 0 720 220" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="forestSun" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#14532d"/>
+                                    <stop offset="55%" stop-color="#1e3a2f"/>
+                                    <stop offset="100%" stop-color="#292524"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="720" height="220" fill="url(#forestSun)"/>
+                            <rect x="35" y="25" width="22" height="175" rx="6" fill="#3f2817"/>
+                            <circle cx="46" cy="45" r="46" fill="#166534" opacity="0.9"/>
+                            <circle cx="95" cy="65" r="38" fill="#15803d" opacity="0.85"/>
+                            <rect x="135" y="45" width="18" height="155" rx="5" fill="#452c1a"/>
+                            <circle cx="144" cy="60" r="42" fill="#16a34a" opacity="0.75"/>
+
+                            <circle class="mote-float" cx="190" cy="70" r="3.5" fill="#fef08a"/>
+                            <circle class="mote-float" cx="245" cy="105" r="2.5" fill="#bbf7d0"/>
+                            <circle class="mote-float" cx="295" cy="58" r="3" fill="#fde68a"/>
+
+                            <path d="M 140,195 Q 320,165 470,155 T 720,150 L 720,220 L 0,220 L 0,195 Z" fill="#44403c"/>
+                            <path d="M 160,192 Q 335,168 485,158" fill="none" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="10 8"/>
+
+                            <g transform="translate(470, 75)">
+                                <polygon points="0,45 45,10 90,45" fill="#7c2d12"/>
+                                <rect x="10" y="45" width="70" height="45" fill="#57534e" stroke="#d4af5a" stroke-width="1.5"/>
+                                <rect x="24" y="58" width="12" height="14" fill="#fde047"/>
+                                <rect x="52" y="58" width="12" height="14" fill="#fde047"/>
+
+                                <rect x="125" y="15" width="36" height="75" fill="#44403c" stroke="#a8a29e" stroke-width="1.5"/>
+                                <polygon points="120,15 143,-12 166,15" fill="#991b1b"/>
+                                <circle cx="143" cy="34" r="8" fill="#fef08a"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="parchment-card rounded-xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm leading-relaxed">
+                        <p>
+                            你轻轻折起藏宝图，塞回行囊内袋。阳光穿透<strong>暮色翠林</strong>层层叠叠的翡翠树冠，斑驳的光影与山谷野花的清香迎面扑来。随着脚下泥土小径渐渐铺成平整的青石板路，一座充满生机的城邦——<strong>银月城</strong>映入眼帘！
+                        </p>
+                        <p>
+                            城门拱廊下熙熙攘攘，汇聚着来自各地的<strong>不同种族居民</strong>：
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-amber-950/10 border border-amber-900/25 rounded-lg p-2.5">
+                                <strong class="text-stone-900">🧝‍♀️ 精灵与半身人：</strong> 静谧旅馆的精灵主人轻抚银叶藤蔓，机灵的半身人穿梭在摊位间传递着最新趣闻。
+                            </div>
+                            <div class="bg-amber-950/10 border border-amber-900/25 rounded-lg p-2.5">
+                                <strong class="text-stone-900">🧔 矮人与侏儒：</strong> 铜杯酒馆里回荡着矮人的豪放笑声，古董铺与档案馆里的侏儒正着迷地研究精密齿轮与古卷。
+                            </div>
+                            <div class="bg-amber-950/10 border border-amber-900/25 rounded-lg p-2.5">
+                                <strong class="text-stone-900">🐉 龙裔与提夫林：</strong> 鳞片泛着青铜光泽的鉴宝师驻足橱窗前，角落里提夫林吟游诗人拨动琴弦唱起古老歌谣。
+                            </div>
+                            <div class="bg-amber-950/10 border border-amber-900/25 rounded-lg p-2.5">
+                                <strong class="text-stone-900">🏘️ 城中传闻与谜团：</strong> 繁华市集背后，还有旧钟楼夜钟自鸣与通往更远方秘境的商队线索等待你去发掘。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="openRaceSelectionModal()" class="btn-arcane px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+                        🔄 重选种族
+                    </button>
+                    <button onclick="openTownMapScene()" class="btn-gold guide-beacon px-6 py-3 rounded-xl text-sm sm:text-base font-bold flex items-center gap-2">
+                        <span>🏘️</span>
+                        <span>展开银月城地图（自由选择去处）</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function putDownMapAndEnterForestExit() {
+            putDownMapAndStepOutOfForest();
+        }
+
+        // 银月城交互地图（7 个地点自由探索）
+        function renderTownMapStage(container) {
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-3">
+                        <div>
+                            <span class="text-xs font-mono-code text-amber-400 uppercase tracking-wider">SILVERMOON MAP · 银月城导览图</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">
+                                银月城地图 —— 决定你先去哪里？
+                            </h2>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-slate-900 border border-amber-500/40 text-amber-200">
+                            已探索地点：${game.visitedLocations.length} / ${Object.keys(TOWN_LOCATIONS).length}
+                        </span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        你可以直接在下方<strong>银月城地图</strong>上点击任意地标建筑，或点选下方地点卡片，按你喜欢的顺序自由探索：
+                    </p>
+
+                    <div class="relative w-full h-64 sm:h-72 rounded-xl overflow-hidden border-2 border-amber-500/50 bg-emerald-950/60 shadow-inner select-none">
+                        <svg viewBox="0 0 760 320" class="w-full h-full">
+                            <rect width="760" height="320" fill="#132a22"/>
+                            <circle cx="60" cy="50" r="70" fill="#166534" opacity="0.45"/>
+                            <circle cx="710" cy="280" r="85" fill="#166534" opacity="0.45"/>
+                            <path d="M 145,108 L 365,160 L 547,83 M 365,160 L 167,230 M 365,160 L 562,224 M 365,160 L 350,77 M 365,160 L 410,243" stroke="#78716c" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.72"/>
+                            <path d="M 145,108 L 365,160 L 547,83 M 365,160 L 167,230 M 365,160 L 562,224 M 365,160 L 350,77 M 365,160 L 410,243" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="8 8" fill="none" opacity="0.6"/>
+                            <text x="380" y="26" text-anchor="middle" fill="#f5d78e" font-size="13" font-weight="bold" letter-spacing="3">
+                                银 月 城 · 多 族 奇 闻 地 图
+                            </text>
+                        </svg>
+
+                        ${Object.values(TOWN_LOCATIONS).map(loc => {
+                            const visited = game.visitedLocations.includes(loc.id);
+                            return `
+                            <button onclick="enterTownLocation('${loc.id}')" style="left: ${loc.mapPos.left}; top: ${loc.mapPos.top};"
+                                class="-translate-x-1/2 -translate-y-1/2 absolute px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-xl transition-transform hover:scale-110 ${
+                                    visited
+                                    ? 'bg-emerald-950/95 border-emerald-400 text-emerald-200'
+                                    : 'bg-slate-950/95 border-amber-400 text-amber-200 guide-beacon'
+                                }">
+                                <span>${loc.icon}</span>
+                                <span>${loc.name}</span>
+                                ${visited ? '<span class="text-[10px] text-emerald-300">✓</span>' : ''}
+                            </button>`;
+                        }).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                        ${Object.values(TOWN_LOCATIONS).map(loc => {
+                            const visited = game.visitedLocations.includes(loc.id);
+                            return `
+                            <button onclick="enterTownLocation('${loc.id}')" class="btn-gold p-3 rounded-xl text-left flex flex-col justify-between">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-sm font-bold text-amber-300">${loc.icon} ${loc.name}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-300">${visited ? '已到访' : '未探索'}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-300 mt-1">${loc.tag}</div>
+                                <div class="text-[10px] text-emerald-300/90 mt-1 truncate">${loc.raceHighlight}</div>
+                            </button>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openTownMapScene() {
+            playSfx('paper');
+            game.phase = 'town_map';
+            renderStage();
+        }
+
+        function enterTownLocation(locId) {
+            const loc = TOWN_LOCATIONS[locId];
+            if (!loc) return;
+            playSfx('bag');
+            game.phase = 'location';
+            game.currentLocationId = locId;
+            if (!game.visitedLocations.includes(locId)) {
+                game.visitedLocations.push(locId);
+                addJournal(`你走进了银月城的【${loc.name}】（${loc.tag}）。`);
+            }
+            renderStage();
+        }
+
+        function renderLocationStage(container) {
+            const loc = TOWN_LOCATIONS[game.currentLocationId];
+            if (!loc) {
+                openTownMapScene();
+                return;
+            }
+
+            const stats = getCurrentStats();
+            const mod = getMod(stats[loc.check.statKey] || 10);
+            const alreadyChecked = !!game.completedLocationChecks[loc.id];
+            const hasDiscovery = game.discoveredClues.includes(loc.discovery.id);
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl sm:text-3xl">${loc.icon}</span>
+                            <div>
+                                <div class="text-[11px] font-mono-code text-sky-300">${loc.enName} · ${loc.tag}</div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-amber-300">${loc.name}</h2>
+                            </div>
+                        </div>
+                        <button onclick="openTownMapScene()" class="btn-gold px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                            <span>🗺️</span>
+                            <span>返回银月城地图</span>
+                        </button>
+                    </div>
+
+                    <div class="parchment-card rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
+                        <p>${loc.intro}</p>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">
+                            🗣️ 场内居民与交谈
+                        </div>
+                        ${loc.npcs.map(npc => `
+                            <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 space-y-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-sm font-bold text-amber-200">${npc.name}</span>
+                                    <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/40">
+                                        ${npc.race} · ${npc.role}
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed pt-1">${npc.speech}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="bg-slate-950/85 border border-sky-500/35 rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-sky-300">
+                                🎲 探索行动：${loc.check.label}（${loc.check.skill} ${formatMod(mod)} · DC ${loc.check.dc}）
+                            </span>
+                            <button onclick="performLocationCheck('${loc.id}')" class="btn-arcane px-4 py-1.5 rounded-lg text-xs font-bold">
+                                投掷 D20 进行检定
+                            </button>
+                        </div>
+
+                        ${alreadyChecked ? `
+                            <div class="p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-xs sm:text-sm text-emerald-100 leading-relaxed">
+                                ${game.completedLocationChecks[loc.id]}
+                            </div>
+                        ` : `
+                            <p class="text-xs text-slate-400">
+                                运用你的收藏家眼力、交涉技巧或奥术直觉，尝试发掘该处隐藏的线索或珍物。
+                            </p>
+                        `}
+
+                        ${hasDiscovery ? `
+                            <div class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200">
+                                <strong>📌 已记录见闻【${loc.discovery.name}】：</strong>${loc.discovery.desc}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs text-slate-400">
+                        你可以随时回到银月城地图，按任意顺序前往其他地点继续探索。
+                    </span>
+                    <button onclick="openTownMapScene()" class="btn-gold px-4 py-2 rounded-lg text-xs sm:text-sm font-bold">
+                        🗺️ 回到银月城地图选择下一站
+                    </button>
+                </div>
+            `;
+        }
+
+        function performLocationCheck(locId) {
+            const loc = TOWN_LOCATIONS[locId];
+            if (!loc) return;
+
+            playSfx('dice');
+            const badge = document.getElementById('d20Badge');
+            badge.classList.remove('dice-spin');
+            void badge.offsetWidth;
+            badge.classList.add('dice-spin');
+
+            const stats = getCurrentStats();
+            const mod = getMod(stats[loc.check.statKey] || 10);
+            const d20 = Math.floor(Math.random() * 20) + 1;
+            const total = d20 + mod;
+            const success = d20 === 20 || (d20 !== 1 && total >= loc.check.dc);
+
+            badge.textContent = d20;
+            document.getElementById('d20StatusTitle').textContent = `${loc.name} · ${loc.check.skill} (${d20}${formatMod(mod)}=${total} vs DC ${loc.check.dc})`;
+            document.getElementById('d20StatusDesc').textContent = success ? '检定成功！你捕捉到了关键细节。' : '检定未达标，但旅途仍在继续。';
+
+            if (!game.discoveredClues.includes(loc.discovery.id)) {
+                game.discoveredClues.push(loc.discovery.id);
+            }
+
+            if (success) {
+                playSfx('gem');
+                game.completedLocationChecks[loc.id] = `✨ <strong>检定成功 (${total} vs DC ${loc.check.dc})：</strong>${loc.check.successText}`;
+
+                if (loc.check.rewardGp) {
+                    game.gold += loc.check.rewardGp;
+                }
+                if (loc.check.healHp) {
+                    game.hp = Math.min(game.maxHp, game.hp + loc.check.healHp);
+                }
+                if (loc.check.rewardRelic && !game.relics.some(r => r.id === loc.check.rewardRelic.id)) {
+                    game.relics.push(loc.check.rewardRelic);
+                    game.selectedRelicId = loc.check.rewardRelic.id;
+                }
+
+                addJournal(`在【${loc.name}】检定成功，获得见闻【${loc.discovery.name}】！`);
+                renderSidebar();
+                renderStage();
+            } else {
+                game.completedLocationChecks[loc.id] = `🎲 <strong>本次掷出 ${total}（未过 DC ${loc.check.dc}）：</strong>${loc.check.failText}`;
+                addJournal(`在【${loc.name}】进行了一次检定（${total} vs DC ${loc.check.dc}），并记下了【${loc.discovery.name}】。`);
+                renderSidebar();
+                renderStage();
+            }
+        }
+
+        function renderStage() {
+            const container = document.getElementById('stageContainer');
+            container.classList.remove('scene-enter');
+            void container.offsetWidth;
+            container.classList.add('scene-enter');
+
+            if (game.phase === 'opening') {
+                renderOpeningStage(container);
+            } else if (game.phase === 'pack') {
+                renderPackStage(container);
+            } else if (game.phase === 'map') {
+                renderTreasureMapStage(container);
+            } else if (game.phase === 'forest_to_town') {
+                renderForestToTownStage(container);
+            } else if (game.phase === 'town_map') {
+                renderTownMapStage(container);
+            } else if (game.phase === 'location') {
+                renderLocationStage(container);
+            }
+        }
+
+        function resetChronicle() {
+            playSfx('paper');
+            closeRaceModal();
+            game = createInitialState();
+            renderSidebar();
+            renderStage();
+        }
+
+        window.onload = function () {
+            game = createInitialState();
+            renderSidebar();
+            renderStage();
+        };
+    </script>
+</body>
+</html>
